@@ -1087,6 +1087,7 @@ function makeUpdateNotice(language, install) {
   FC.updater = api;
 
   if (g.document) {
+    api.showsUpdateNotice = true;
     const present = makeUpdateNotice(() => FC.i18n ? FC.i18n.lang() : 'tr', () => api.run().catch(() => {}));
     function reflect(s) {
       if (!g.document.body) return;
@@ -2508,7 +2509,7 @@ function makeUpdateNotice(language, install) {
       function drawUpdate() {
         var s = us.status, p = us.plan;
         var available = p && (s === 'available' || s === 'ready');
-        if (available && !promptedVersions.has(p.version) && document.body) {
+        if (available && !FC.updater.showsUpdateNotice && !promptedVersions.has(p.version) && document.body) {
           promptedVersions.add(p.version);
           if (openUpdatePrompt) openUpdatePrompt.close();
           openUpdatePrompt = ui.modal({

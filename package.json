@@ -1,7 +1,7 @@
 {
   "name": "cv-maker",
   "productName": "CV Maker",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "description": "CV Maker",
   "main": "main.js",
   "private": true,
