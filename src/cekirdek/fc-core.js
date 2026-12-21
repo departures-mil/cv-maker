@@ -119,7 +119,7 @@
       'fc.sync': 'Eşitle', 'fc.sync.idle': 'Eşitlendi', 'fc.sync.syncing': 'Eşitleniyor…', 'fc.sync.error': 'Eşitleme hatası — yeniden denemek için basın', 'fc.sync.off': 'Bulut eşitleme kapalı', 'fc.sync.offline': 'İnternet yok — değişiklikler bu cihazda saklanıyor', 'fc.sync.pending': '{n} değişiklik gönderilmeyi bekliyor',
       'fc.lan': 'Wi-Fi', 'fc.lan.on': 'Wi-Fi eşitleme açık (aynı ağdaki cihazlar)', 'fc.lan.off': 'Wi-Fi eşitleme kapalı', 'fc.lan.busy': 'Wi-Fi ile eşitleniyor…',
       'fc.update': 'Güncelle', 'fc.update.check': 'Güncellemeleri denetle', 'fc.update.checking': 'Denetleniyor…', 'fc.update.none': 'Program güncel (v{v})', 'fc.update.avail': 'Yeni sürüm hazır: v{v}', 'fc.update.press': 'Tek tuşla güncellemek için basın. Kayıtlarınız korunur.', 'fc.update.ready': 'v{v} indirildi; program kapanınca kendiliğinden kurulur.', 'fc.update.now': 'Şimdi kur ve yeniden aç',
-      'fc.update.downloading': 'İndiriliyor…', 'fc.update.verifying': 'Doğrulanıyor…', 'fc.update.installing': 'Kuruluyor…', 'fc.update.restarting': 'Program yeniden başlatılıyor…', 'fc.update.done': 'Güncelleme kuruldu', 'fc.update.failed': 'Güncelleme yapılamadı: {e}', 'fc.update.fallback': 'Yama uygulanamadı, tam sürüm indiriliyor…', 'fc.update.browser': 'Yeni sürüm yayınlandı; indirme sayfası açılıyor.', 'fc.update.patchMode': 'yalnızca değişen kısımlar', 'fc.update.fullMode': 'tam paket', 'fc.update.offline': 'İnternet yok; bağlantı gelince yeniden denenecek.', 'fc.update.bad': 'İndirilen dosya doğrulanamadı (SHA-256 uyuşmuyor).',
+      'fc.update.downloading': 'İndiriliyor…', 'fc.update.verifying': 'Doğrulanıyor…', 'fc.update.installing': 'Kuruluyor…', 'fc.update.restarting': 'Program yeniden başlatılıyor…', 'fc.update.done': 'Güncelleme kuruldu', 'fc.update.failed': 'Güncelleme yapılamadı: {e}', 'fc.update.fallback': 'Yama uygulanamadı, tam sürüm indiriliyor…', 'fc.update.nativeRequired': 'Güncellemeyi kurulu uygulama içerisinden başlatın.', 'fc.update.patchMode': 'yalnızca değişen kısımlar', 'fc.update.fullMode': 'tam paket', 'fc.update.offline': 'İnternet yok; bağlantı gelince yeniden denenecek.', 'fc.update.bad': 'İndirilen dosya doğrulanamadı (SHA-256 uyuşmuyor).', 'fc.update.permission': 'Kurulum için "Bilinmeyen uygulamaları yükle" iznini verin, sonra Güncelle\'ye yeniden basın.', 'fc.update.network': 'Güncelleme sunucusuna ulaşılamadı; bağlantıyı denetleyip yeniden deneyin.',
       'fc.p.left': 'kalan {x}', 'fc.p.speed': 'MB/sn', 'fc.p.calc': 'hız hesaplanıyor…', 'fc.p.done': 'İndirildi',
       'fc.theme': 'Tema', 'fc.theme.dark': 'Koyu', 'fc.theme.light': 'Açık', 'fc.theme.auto': 'Otomatik', 'fc.theme.toggle': 'Koyu / açık tema', 'fc.font': 'Yazı boyutu', 'fc.font.smaller': 'Yazıyı küçült', 'fc.font.larger': 'Yazıyı büyüt', 'fc.font.reset': 'Varsayılan', 'fc.look': 'Görünüm', 'fc.look.desc': 'Tema, yazı boyutu ve dil bu cihazda saklanır.',
       'fc.win.minimize': 'Küçült', 'fc.win.half': 'Orta boyut', 'fc.win.restore': 'Tam ekrana dön', 'fc.win.fullscreen': 'Tam ekran', 'fc.win.close': 'Kapat',
@@ -132,7 +132,7 @@
       'fc.ob.aiTitle': 'Yapay zeka anahtarı (isteğe bağlı)', 'fc.ob.aiDesc': 'Yapay zeka özellikleri için kendi anahtarınızı ekleyin. Anahtar yalnızca bu cihazda saklanır ve yalnızca seçtiğiniz sağlayıcıya gönderilir.', 'fc.ob.aiProvider': 'Sağlayıcı', 'fc.ob.aiKey': 'API anahtarı', 'fc.ob.aiGet': 'Anahtarı buradan alın', 'fc.ob.aiOk': 'Anahtar çalışıyor.', 'fc.ob.aiBad': 'Anahtar reddedildi; doğru kopyaladığınızdan emin olun.', 'fc.ob.aiUnk': 'Anahtar denetlenemedi; yine de kaydedildi.',
       'fc.ob.doneTitle': 'Hazırsınız', 'fc.ob.doneDesc': 'Ayarlar\'dan bu sihirbazı istediğiniz zaman yeniden açabilirsiniz.', 'fc.ob.start': 'Başla', 'fc.ob.reopen': 'Kurulum sihirbazını aç', 'fc.ob.saved': 'Kaydedildi',
       'fc.wn.title': 'Bu sürümde neler yeni', 'fc.wn.ver': 'Sürüm {v}', 'fc.wn.none': 'Bu sürüm iyileştirmeler ve hata düzeltmeleri içeriyor.', 'fc.wn.safe': 'Kayıtlarınız olduğu gibi korundu.', 'fc.wn.show': 'Sürüm notlarını göster',
-      'fc.ann.title': 'Duyurular', 'fc.ann.none': 'Henüz duyuru yok.', 'fc.ann.link': 'Bağlantıyı aç', 'fc.ann.important': 'Önemli', 'fc.ann.update': 'Şimdi güncelle',
+      'fc.ann.title': 'Duyurular', 'fc.ann.none': 'Henüz duyuru yok.', 'fc.ann.link': 'Bağlantıyı aç', 'fc.ann.important': 'Önemli', 'fc.update.later': 'Daha sonra', 'fc.ann.update': 'Şimdi güncelle',
       'fc.settings.about': 'Hakkında', 'fc.settings.version': 'Sürüm'
     },
     en: {
@@ -141,7 +141,7 @@
       'fc.sync': 'Sync', 'fc.sync.idle': 'Synced', 'fc.sync.syncing': 'Syncing…', 'fc.sync.error': 'Sync error — press to try again', 'fc.sync.off': 'Cloud sync is off', 'fc.sync.offline': 'No internet — changes are kept on this device', 'fc.sync.pending': '{n} changes waiting to be sent',
       'fc.lan': 'Wi-Fi', 'fc.lan.on': 'Wi-Fi sync is on (devices on the same network)', 'fc.lan.off': 'Wi-Fi sync is off', 'fc.lan.busy': 'Syncing over Wi-Fi…',
       'fc.update': 'Update', 'fc.update.check': 'Check for updates', 'fc.update.checking': 'Checking…', 'fc.update.none': 'Up to date (v{v})', 'fc.update.avail': 'New version ready: v{v}', 'fc.update.press': 'Press once to update. Your records are kept.', 'fc.update.ready': 'v{v} downloaded; it installs by itself when the program closes.', 'fc.update.now': 'Install now and reopen',
-      'fc.update.downloading': 'Downloading…', 'fc.update.verifying': 'Verifying…', 'fc.update.installing': 'Installing…', 'fc.update.restarting': 'Restarting the program…', 'fc.update.done': 'Update installed', 'fc.update.failed': 'Update failed: {e}', 'fc.update.fallback': 'The patch could not be applied; downloading the full version…', 'fc.update.browser': 'A new version is out; opening the download page.', 'fc.update.patchMode': 'changed parts only', 'fc.update.fullMode': 'full package', 'fc.update.offline': 'No internet; will try again when online.', 'fc.update.bad': 'The downloaded file could not be verified (SHA-256 mismatch).',
+      'fc.update.downloading': 'Downloading…', 'fc.update.verifying': 'Verifying…', 'fc.update.installing': 'Installing…', 'fc.update.restarting': 'Restarting the program…', 'fc.update.done': 'Update installed', 'fc.update.failed': 'Update failed: {e}', 'fc.update.fallback': 'The patch could not be applied; downloading the full version…', 'fc.update.nativeRequired': 'Start the update from the installed application.', 'fc.update.patchMode': 'changed parts only', 'fc.update.fullMode': 'full package', 'fc.update.offline': 'No internet; will try again when online.', 'fc.update.bad': 'The downloaded file could not be verified (SHA-256 mismatch).', 'fc.update.permission': 'Allow "Install unknown apps" for the installation, then press Update again.', 'fc.update.network': 'The update server could not be reached; check the connection and try again.',
       'fc.p.left': '{x} left', 'fc.p.speed': 'MB/s', 'fc.p.calc': 'measuring speed…', 'fc.p.done': 'Downloaded',
       'fc.theme': 'Theme', 'fc.theme.dark': 'Dark', 'fc.theme.light': 'Light', 'fc.theme.auto': 'Auto', 'fc.theme.toggle': 'Dark / light theme', 'fc.font': 'Text size', 'fc.font.smaller': 'Smaller text', 'fc.font.larger': 'Larger text', 'fc.font.reset': 'Default', 'fc.look': 'Appearance', 'fc.look.desc': 'Theme, text size and language are stored on this device.',
       'fc.win.minimize': 'Minimize', 'fc.win.half': 'Half size', 'fc.win.restore': 'Back to full screen', 'fc.win.fullscreen': 'Full screen', 'fc.win.close': 'Close',
@@ -154,7 +154,7 @@
       'fc.ob.aiTitle': 'AI key (optional)', 'fc.ob.aiDesc': 'Add your own key for the AI features. The key is stored only on this device and sent only to the provider you choose.', 'fc.ob.aiProvider': 'Provider', 'fc.ob.aiKey': 'API key', 'fc.ob.aiGet': 'Get a key here', 'fc.ob.aiOk': 'The key works.', 'fc.ob.aiBad': 'The key was rejected; make sure you copied it correctly.', 'fc.ob.aiUnk': 'The key could not be checked; it was saved anyway.',
       'fc.ob.doneTitle': 'You are all set', 'fc.ob.doneDesc': 'You can reopen this wizard from Settings at any time.', 'fc.ob.start': 'Start', 'fc.ob.reopen': 'Open the setup wizard', 'fc.ob.saved': 'Saved',
       'fc.wn.title': 'What\'s new in this version', 'fc.wn.ver': 'Version {v}', 'fc.wn.none': 'This version brings improvements and bug fixes.', 'fc.wn.safe': 'Your records were kept as they are.', 'fc.wn.show': 'Show release notes',
-      'fc.ann.title': 'Announcements', 'fc.ann.none': 'No announcements yet.', 'fc.ann.link': 'Open link', 'fc.ann.important': 'Important', 'fc.ann.update': 'Update now',
+      'fc.ann.title': 'Announcements', 'fc.ann.none': 'No announcements yet.', 'fc.ann.link': 'Open link', 'fc.ann.important': 'Important', 'fc.update.later': 'Later', 'fc.ann.update': 'Update now',
       'fc.settings.about': 'About', 'fc.settings.version': 'Version'
     },
     ar: {
@@ -163,7 +163,7 @@
       'fc.sync': 'مزامنة', 'fc.sync.idle': 'تمت المزامنة', 'fc.sync.syncing': 'جارٍ المزامنة…', 'fc.sync.error': 'خطأ في المزامنة — اضغط لإعادة المحاولة', 'fc.sync.off': 'المزامنة السحابية متوقفة', 'fc.sync.offline': 'لا يوجد اتصال بالإنترنت — التغييرات محفوظة على هذا الجهاز', 'fc.sync.pending': '{n} تغييرات بانتظار الإرسال',
       'fc.lan': 'Wi-Fi', 'fc.lan.on': 'مزامنة Wi-Fi مفعّلة (الأجهزة على الشبكة نفسها)', 'fc.lan.off': 'مزامنة Wi-Fi متوقفة', 'fc.lan.busy': 'جارٍ المزامنة عبر Wi-Fi…',
       'fc.update': 'تحديث', 'fc.update.check': 'التحقق من التحديثات', 'fc.update.checking': 'جارٍ التحقق…', 'fc.update.none': 'البرنامج محدَّث (v{v})', 'fc.update.avail': 'إصدار جديد جاهز: v{v}', 'fc.update.press': 'اضغط مرة واحدة للتحديث. تبقى سجلاتك محفوظة.', 'fc.update.ready': 'تم تنزيل v{v}؛ يُثبَّت تلقائياً عند إغلاق البرنامج.', 'fc.update.now': 'ثبّت الآن وأعد الفتح',
-      'fc.update.downloading': 'جارٍ التنزيل…', 'fc.update.verifying': 'جارٍ التحقق من الملف…', 'fc.update.installing': 'جارٍ التثبيت…', 'fc.update.restarting': 'جارٍ إعادة تشغيل البرنامج…', 'fc.update.done': 'تم تثبيت التحديث', 'fc.update.failed': 'تعذّر التحديث: {e}', 'fc.update.fallback': 'تعذّر تطبيق التصحيح؛ جارٍ تنزيل الإصدار الكامل…', 'fc.update.browser': 'صدر إصدار جديد؛ جارٍ فتح صفحة التنزيل.', 'fc.update.patchMode': 'الأجزاء المتغيرة فقط', 'fc.update.fullMode': 'الحزمة الكاملة', 'fc.update.offline': 'لا يوجد اتصال؛ ستُعاد المحاولة عند عودة الإنترنت.', 'fc.update.bad': 'تعذّر التحقق من الملف المنزَّل (بصمة SHA-256 غير مطابقة).',
+      'fc.update.downloading': 'جارٍ التنزيل…', 'fc.update.verifying': 'جارٍ التحقق من الملف…', 'fc.update.installing': 'جارٍ التثبيت…', 'fc.update.restarting': 'جارٍ إعادة تشغيل البرنامج…', 'fc.update.done': 'تم تثبيت التحديث', 'fc.update.failed': 'تعذّر التحديث: {e}', 'fc.update.fallback': 'تعذّر تطبيق التصحيح؛ جارٍ تنزيل الإصدار الكامل…', 'fc.update.nativeRequired': 'ابدأ التحديث من التطبيق المثبّت.', 'fc.update.patchMode': 'الأجزاء المتغيرة فقط', 'fc.update.fullMode': 'الحزمة الكاملة', 'fc.update.offline': 'لا يوجد اتصال؛ ستُعاد المحاولة عند عودة الإنترنت.', 'fc.update.bad': 'تعذّر التحقق من الملف المنزَّل (بصمة SHA-256 غير مطابقة).', 'fc.update.permission': 'اسمح بـ«تثبيت التطبيقات غير المعروفة» للتثبيت، ثم اضغط «تحديث» مرة أخرى.', 'fc.update.network': 'تعذّر الوصول إلى خادم التحديث؛ تحقّق من الاتصال ثم أعد المحاولة.',
       'fc.p.left': 'متبقٍّ {x}', 'fc.p.speed': 'م.ب/ث', 'fc.p.calc': 'جارٍ قياس السرعة…', 'fc.p.done': 'اكتمل التنزيل',
       'fc.theme': 'السمة', 'fc.theme.dark': 'داكنة', 'fc.theme.light': 'فاتحة', 'fc.theme.auto': 'تلقائية', 'fc.theme.toggle': 'سمة داكنة / فاتحة', 'fc.font': 'حجم الخط', 'fc.font.smaller': 'تصغير الخط', 'fc.font.larger': 'تكبير الخط', 'fc.font.reset': 'الافتراضي', 'fc.look': 'المظهر', 'fc.look.desc': 'تُحفظ السمة وحجم الخط واللغة على هذا الجهاز.',
       'fc.win.minimize': 'تصغير', 'fc.win.half': 'نصف الحجم', 'fc.win.restore': 'العودة إلى ملء الشاشة', 'fc.win.fullscreen': 'ملء الشاشة', 'fc.win.close': 'إغلاق',
@@ -176,7 +176,7 @@
       'fc.ob.aiTitle': 'مفتاح الذكاء الاصطناعي (اختياري)', 'fc.ob.aiDesc': 'أضف مفتاحك الخاص لميزات الذكاء الاصطناعي. يُحفظ المفتاح على هذا الجهاز فقط ولا يُرسل إلا إلى المزوّد الذي تختاره.', 'fc.ob.aiProvider': 'المزوّد', 'fc.ob.aiKey': 'مفتاح API', 'fc.ob.aiGet': 'احصل على مفتاح من هنا', 'fc.ob.aiOk': 'المفتاح يعمل.', 'fc.ob.aiBad': 'رُفض المفتاح؛ تأكّد من نسخه بشكل صحيح.', 'fc.ob.aiUnk': 'تعذّر التحقق من المفتاح؛ حُفظ على أي حال.',
       'fc.ob.doneTitle': 'كل شيء جاهز', 'fc.ob.doneDesc': 'يمكنك إعادة فتح هذا المعالج من الإعدادات في أي وقت.', 'fc.ob.start': 'ابدأ', 'fc.ob.reopen': 'فتح معالج الإعداد', 'fc.ob.saved': 'تم الحفظ',
       'fc.wn.title': 'ما الجديد في هذا الإصدار', 'fc.wn.ver': 'الإصدار {v}', 'fc.wn.none': 'يتضمن هذا الإصدار تحسينات وإصلاحات للأخطاء.', 'fc.wn.safe': 'بقيت سجلاتك محفوظة كما هي.', 'fc.wn.show': 'عرض ملاحظات الإصدار',
-      'fc.ann.title': 'الإعلانات', 'fc.ann.none': 'لا توجد إعلانات بعد.', 'fc.ann.link': 'فتح الرابط', 'fc.ann.important': 'مهم', 'fc.ann.update': 'حدّث الآن',
+      'fc.ann.title': 'الإعلانات', 'fc.ann.none': 'لا توجد إعلانات بعد.', 'fc.ann.link': 'فتح الرابط', 'fc.ann.important': 'مهم', 'fc.update.later': 'لاحقًا', 'fc.ann.update': 'حدّث الآن',
       'fc.settings.about': 'حول البرنامج', 'fc.settings.version': 'الإصدار'
     }
   });
@@ -327,7 +327,13 @@
    <html> öğesine fc-host-<tür> sınıfı eklenir.
    Android köprüsünün güncelleme sözleşmesi (yerel tarafta uygulanır):
      updateBegin(kind 'patch'|'full', metaJson) → true · updateChunk(base64) → true · updateFinish() → '{"ok":true}' ya da '{"ok":false,"error":"..."}'
-     Yerel taraf yamayı kurulu APK'ya (applicationInfo.sourceDir) uygular, meta.targetSha256 ile doğrular ve kurulumu başlatır. */
+     Yerel taraf yamayı kurulu APK'ya (applicationInfo.sourceDir) uygular, meta.targetSha256 ile doğrular ve kurulumu başlatır.
+   Android ağ köprüsü (önerilen; WebView https://appassets.androidplatform.net ya da file:// kaynağından GitHub'a fetch YAPAMAZ —
+   github.com yönlendirmesi CORS başlığı vermez → "Failed to fetch"):
+     httpGet(id, url)      → yerel indirme (≤ 2 MB metin, ör. latest.json); sonuç window.__fcHttp(id, {status, body} | {error})
+     apkUpdate(planJson)   → indirme + yama + SHA-256 + kurulum tamamen yerelde; olaylar window.__fcApk({type:'progress', patch, done,
+                             total, finished} | {type:'patchFailed', error} | {type:'installing'} | {type:'done', result} | {type:'error', error})
+     Varsa çekirdek bunları kendiliğinden kullanır: FC.host.net.download (manifest) ve FC.host.update.run (Güncelle). */
 (function (g) {
   'use strict';
   var FC = g.FC = g.FC || {};
@@ -371,6 +377,54 @@
     for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
     return g.btoa(s);
   }
+  var HTTP_MAX = 2 * 1024 * 1024, httpSeq = 0, httpWait = {};
+  /* Yerel httpGet: WebView CORS'una takılmadan küçük dosya (latest.json) indirir. */
+  function androidNet(a) {
+    g.__fcHttp = function (id, r) { var f = httpWait[id]; if (f) { delete httpWait[id]; f(r || {}); } };
+    function get(url) {
+      return new Promise(function (resolve, reject) {
+        var id = 'h' + (++httpSeq) + '_' + Date.now();
+        var to = setTimeout(function () { delete httpWait[id]; reject(Object.assign(new Error('TIMEOUT'), { code: 'TIMEOUT' })); }, 45000);
+        httpWait[id] = function (r) {
+          clearTimeout(to);
+          if (r.error) reject(Object.assign(new Error(String(r.error)), { code: 'NETWORK' }));
+          else if (r.status !== 200) reject(Object.assign(new Error('HTTP_' + r.status), { code: 'HTTP_' + r.status }));
+          else resolve(String(r.body || ''));
+        };
+        try { a.httpGet(id, url); } catch (e) { clearTimeout(to); delete httpWait[id]; reject(e); }
+      });
+    }
+    return {
+      maxBytes: HTTP_MAX,
+      download: function (url, onProgress) {
+        return get(url).then(function (t) {
+          var b = new TextEncoder().encode(t);
+          if (onProgress) try { onProgress({ done: b.length, finished: true }); } catch (e) { /* yok */ }
+          return b;
+        });
+      }
+    };
+  }
+  /* Yerel apkUpdate: indirme + yama + doğrulama + kurulum Java'da (büyük APK JS'ye taşınmaz, CORS yok). */
+  function androidRun(a) {
+    return function (plan, onEv) {
+      onEv = onEv || function () {};
+      return new Promise(function (resolve, reject) {
+        g.__fcApk = function (ev) {
+          if (!ev) return;
+          if (ev.type === 'progress') onEv({ patch: !!ev.patch, done: ev.done, total: ev.total, finished: !!ev.finished });
+          else if (ev.type === 'patchFailed') onEv({ patchFailed: true, error: ev.error });
+          else if (ev.type === 'installing') onEv({ installing: true });
+          else if (ev.type === 'done') resolve(ev.result || 'done');
+          else if (ev.type === 'error') reject(Object.assign(new Error(ev.error || 'FAILED'), { code: ev.error || 'FAILED' }));
+        };
+        try {
+          a.apkUpdate(JSON.stringify({ version: plan.version, full: plan.full,
+            patch: plan.mode === 'patch' ? { url: plan.url, sha256: plan.sha256, size: plan.size } : null }));
+        } catch (e) { reject(e); }
+      });
+    };
+  }
   function android(a) {
     function has(n) { return typeof a[n] === 'function'; }
     function send(kind, bytes, meta) {
@@ -394,7 +448,7 @@
     }
     return {
       kind: 'android', platform: 'android',
-      can: { minimize: false, half: false, fullscreen: has('toggleFullscreen'), close: has('moveTaskToBack'), update: has('updateBegin') },
+      can: { minimize: false, half: false, fullscreen: has('toggleFullscreen'), close: has('moveTaskToBack'), update: has('updateBegin') || has('apkUpdate') },
       window: {
         minimize: noop, half: noop,
         toggleFullscreen: function () { if (has('toggleFullscreen')) a.toggleFullscreen(); return noop(); },
@@ -404,9 +458,10 @@
       update: {
         channel: 'android',
         applyPatch: function (bytes, meta) { return send('patch', bytes, meta); },
-        installFull: function (bytes, meta) { return send('full', bytes, meta); }
+        installFull: function (bytes, meta) { return send('full', bytes, meta); },
+        run: has('apkUpdate') ? androidRun(a) : undefined
       },
-      net: null,
+      net: has('httpGet') ? androidNet(a) : null,
       onMainError: function () { return function () {}; },
       openExternal: has('openExternal') ? function (u) { a.openExternal(u); } : null,
       version: function () { try { return has('appVersion') ? String(a.appVersion()) : ''; } catch (e) { return ''; } }
@@ -727,8 +782,24 @@
     if (!x.pre) return 1; if (!y.pre) return -1;
     return x.pre < y.pre ? -1 : 1;
   }
-  function assetUrl(o, version, file) { return 'https://github.com/' + (o.owner || OWNER) + '/' + o.repo + '/releases/download/v' + version + '/' + encodeURIComponent(file); }
-  function manifestUrl(o) { return o.manifestUrl || 'https://github.com/' + (o.owner || OWNER) + '/' + o.repo + '/releases/latest/download/latest.json'; }
+  function legacyAssetUrl(o, version, file) { return 'https://github.com/' + (o.owner || OWNER) + '/' + o.repo + '/releases/download/v' + version + '/' + encodeURIComponent(file); }
+  function assetUrl(o, version, file, asset) {
+    if (asset && typeof asset.url === 'string') {
+      var url;
+      try { url = new URL(asset.url); }
+      catch (_) { throw Object.assign(new Error('BAD_ASSET_URL'), { code: 'BAD_ASSET_URL' }); }
+      var pathPrefix = '/' + OWNER + '/uygulama-guncellemeleri/releases/download/' + encodeURIComponent(o.app || o.repo) + '-v';
+      var pathSuffix = url.pathname.slice(pathPrefix.length);
+      if (url.protocol !== 'https:' || url.origin !== 'https://github.com' || url.username || url.password || url.search || url.hash ||
+          !url.pathname.startsWith(pathPrefix) || !/^\d+\.\d+\.\d+\/[^/]+$/.test(pathSuffix)) {
+        throw Object.assign(new Error('BAD_ASSET_URL'), { code: 'BAD_ASSET_URL' });
+      }
+      return url.href;
+    }
+    return legacyAssetUrl(o, version, file);
+  }
+  function legacyManifestUrl(o) { return 'https://github.com/' + (o.owner || OWNER) + '/' + o.repo + '/releases/latest/download/latest.json'; }
+  function manifestUrl(o) { return o.manifestUrl || 'https://raw.githubusercontent.com/' + OWNER + '/uygulama-guncellemeleri/main/feeds/' + encodeURIComponent(o.app || o.repo) + '/latest.json'; }
   function goodAsset(a) { return a && typeof a.file === 'string' && a.file && /^[0-9a-f]{64}$/i.test(a.sha256 || '') && +a.size > 0; }
 
   /** Manifestten ne indirileceğini seçer. Döner: null (güncel) ya da {version, notes, channel, mode:'patch'|'full', file, size, sha256, url, full:{...}} */
@@ -740,11 +811,11 @@
     if (belowMin && o.setupChannel && goodAsset(assets[o.setupChannel])) ch = o.setupChannel;
     var a = assets[ch];
     if (!goodAsset(a)) throw Object.assign(new Error('NO_CHANNEL'), { code: 'NO_CHANNEL', channel: ch });
-    var full = { file: a.file, size: +a.size, sha256: a.sha256.toLowerCase(), url: assetUrl(o, man.version, a.file) };
+    var full = { file: a.file, size: +a.size, sha256: a.sha256.toLowerCase(), url: assetUrl(o, man.version, a.file, a) };
     var p = !belowMin && a.patches && a.patches[normVer(o.version)];
     var r = { version: normVer(man.version), notes: man.notes || {}, published: man.published || '', channel: ch, belowMin: belowMin, full: full, targetSha256: full.sha256, targetSize: full.size };
     if (goodAsset(p) && +p.size < full.size) {
-      r.mode = 'patch'; r.file = p.file; r.size = +p.size; r.sha256 = p.sha256.toLowerCase(); r.url = assetUrl(o, man.version, p.file);
+      r.mode = 'patch'; r.file = p.file; r.size = +p.size; r.sha256 = p.sha256.toLowerCase(); r.url = assetUrl(o, man.version, p.file, p);
     } else { r.mode = 'full'; r.file = full.file; r.size = full.size; r.sha256 = full.sha256; r.url = full.url; }
     return r;
   }
@@ -770,15 +841,14 @@
   function online() { return !(g.navigator && g.navigator.onLine === false); }
   async function getBytes(url, o) {
     var h = host();
-    if (!cfg.fetch && h.net && h.net.download) {
+    if (!cfg.fetch && h.net && h.net.download && !(h.net.maxBytes && o.total > h.net.maxBytes)) {
       var tr = FC.progress.tracker(o.total);
       var b = await h.net.download(url, function (d) { if (o.onProgress) o.onProgress(tr.update(d.done != null ? d.done : d, d.finished)); });
       return b instanceof Uint8Array ? b : new Uint8Array(b);
     }
     return FC.progress.download(url, { total: o.total, onProgress: o.onProgress, fetch: fetchFn() });
   }
-  async function loadManifest() {
-    var o = opts(), url = manifestUrl(o);
+  async function loadManifestAt(url) {
     if (!cfg.fetch && host().net && host().net.download) {
       /* Kabuk indirmesinde de 404 (henüz yayın yok) "güncel" sayılır. Electron IPC hata kodunu iletide taşır
          ("Error invoking remote method 'fc:net:download': Error: HTTP_404"); kod iletiden çıkarılır. */
@@ -798,6 +868,12 @@
     if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { code: 'HTTP_' + r.status });
     return r.json();
   }
+  async function loadManifest() {
+    var o = opts(), centralUrl = manifestUrl(o);
+    var manifest = await loadManifestAt(centralUrl);
+    if (manifest || o.manifestUrl) return manifest;
+    return loadManifestAt(legacyManifestUrl(o));
+  }
 
   /** Denetle. {silent:true} arka plan denetimi: hata kullanıcıya gösterilmez. */
   async function check(o) {
@@ -811,7 +887,7 @@
       var man = await loadManifest(), op = opts();
       var p = man ? plan(man, op) : null;
       if (p && FC.storage) FC.storage.set('whatsnew.pending', { version: p.version, notes: p.notes });
-      var bgOk = p && canBackground();
+      var bgOk = p && !g.document && canBackground();
       set({ status: p ? (bgOk ? 'queued' : 'available') : 'none', plan: p, current: op.version, checkedAt: new Date().toISOString(), error: null });
       if (bgOk) setTimeout(function () { background(p); }, 0);
       return p;
@@ -823,20 +899,39 @@
 
   async function fetchVerified(item, mode) {
     set({ status: 'downloading', mode: mode, progress: { done: 0, total: item.size, pct: 0, remaining: item.size, speed: 0 } });
-    var bytes = await getBytes(item.url, { total: item.size, onProgress: function (p) { set({ progress: p }); } });
-    set({ status: 'verifying' });
-    if (bytes.length !== item.size || (await sha256(bytes)) !== item.sha256) throw Object.assign(new Error('BAD_HASH'), { code: 'BAD_HASH' });
+    var cache = null, key = item.url + (item.url.indexOf('?') < 0 ? '?' : '&') + 'fc_sha256=' + item.sha256;
+    var bytes;
+    try {
+      if (g.caches) {
+        cache = await g.caches.open('falcon-update-v1');
+        var saved = await cache.match(key);
+        if (saved) {
+          var candidate = new Uint8Array(await saved.arrayBuffer());
+          if (candidate.length === item.size && (await sha256(candidate)) === item.sha256) bytes = candidate;
+          else await cache.delete(key);
+        }
+      }
+    } catch (_) {}   // Storage may be disabled by the native web view.
+    if (!bytes) {
+      bytes = await getBytes(item.url, { total: item.size, onProgress: function (p) { set({ progress: p }); } });
+      set({ status: 'verifying' });
+      if (bytes.length !== item.size || (await sha256(bytes)) !== item.sha256) throw Object.assign(new Error('BAD_HASH'), { code: 'BAD_HASH' });
+      try { if (cache) await cache.put(key, new Response(bytes)); } catch (_) {}
+    } else {
+      set({ status: 'verifying' });
+    }
     return bytes;
   }
   /* ---------- otomatik (arka plan) güncelleme ----------
-     Kabuk "hazırla, kapanınca kur" destekliyorsa (FC.host.update.deferred: Electron) ve cfg.autoInstall !== false:
+     Kabuk "hazırla, kapanınca kur" destekliyorsa (FC.host.update.deferred: Electron) ve cfg.autoInstall === true:
      yeni sürüm bulununca kullanıcıya hiçbir şey sorulmadan arka planda indirilir, doğrulanır ve hazırlanır (status 'ready').
      Program kapanınca kabuk pencere açmadan kurar; bir sonraki açılışta yeni sürüm gelir ("neler yeni" gösterilir).
      Güncelle düğmesi o an basılırsa hazır güncelleme hemen kurulur ve program yeniden açılır. Hata olursa sessizce 'available'a döner. */
   function canBackground() {
     var h = host(), hu = h.update || {};
-    return cfg.autoInstall !== false && !!(h.can && h.can.update && hu.deferred && hu.applyStaged && hu.applyPatch && hu.installFull);
+    return cfg.autoInstall === true && !!(h.can && h.can.update && hu.deferred && hu.applyStaged && hu.applyPatch && hu.installFull);
   }
+  var applyRequested = false;
   async function background(p) {
     if (running || state.status === 'ready') return;
     running = true; set({ bg: true, error: null, fallback: false, patchError: null });
@@ -852,11 +947,15 @@
       set({ status: 'ready', plan: p, progress: null });
     } catch (e) {
       set({ status: 'available', error: null, bgError: e.code || e.message || 'ERR' });
-    } finally { running = false; set({ bg: false }); }
+    } finally {
+      running = false; set({ bg: false });
+      var apply = applyRequested; applyRequested = false;
+      if (apply && state.status === 'ready') run().catch(function () {});
+    }
   }
   /** Tek tuş: her şeyi yapar. Yama yolunda herhangi bir hata → tam dosya. Hazırlanmış güncelleme varsa hemen kurar. */
   async function run() {
-    if (running) return;
+    if (running) { if (state.bg) applyRequested = true; return; }
     var h = host();
     if (state.status === 'ready' && h.update && h.update.applyStaged) {
       try { set({ status: 'restarting' }); await h.update.applyStaged(); return 'staged'; }
@@ -866,9 +965,8 @@
     if (!p) return;
     if (state.status === 'ready') return run();
     if (!h.can || !h.can.update) {
-      set({ status: 'available' });
-      FC.ui && FC.ui.openUrl('https://github.com/' + (cfg.owner || OWNER) + '/' + cfg.repo + '/releases/latest');
-      return 'browser';
+      set({ status: 'error', error: 'NOT_PACKAGED' });
+      return;
     }
     running = true; set({ error: null, fallback: false, patchError: null });
     var meta = { version: p.version, channel: p.channel, targetSha256: p.targetSha256, targetSize: p.targetSize, file: p.full.file };
@@ -935,10 +1033,70 @@
     var t = FC.t || function (k) { return k; };
     if (code === 'BAD_HASH') return t('fc.update.bad');
     if (code === 'OFFLINE') return t('fc.update.offline');
+    if (code === 'NOT_PACKAGED') return t('fc.update.nativeRequired');
+    if (code === 'IZIN' || code === 'PERMISSION') return t('fc.update.permission');
+    if (code === 'NETWORK' || code === 'TIMEOUT' || /failed to fetch/i.test(String(code))) return t('fc.update.network');
     return t('fc.update.failed', { e: code });
   }
-  var api = { start: start, check: check, run: run, subscribe: subscribe, state: snapshot, errorText: errorText, plan: plan, cmp: cmp, parse: parse, sha256: sha256, manifestUrl: manifestUrl, assetUrl: assetUrl, _reset: function () { cfg = {}; subs = []; running = false; state = { status: 'idle', current: '', plan: null, progress: null, mode: null, error: null, checkedAt: null }; if (timer) clearInterval(timer); timer = null; }, _config: function (c) { cfg = c; } };
+  var api = { start: start, check: check, run: run, subscribe: subscribe, state: snapshot, errorText: errorText, plan: plan, cmp: cmp, parse: parse, sha256: sha256, manifestUrl: manifestUrl, assetUrl: assetUrl, _reset: function () { cfg = {}; subs = []; running = false; applyRequested = false; state = { status: 'idle', current: '', plan: null, progress: null, mode: null, error: null, checkedAt: null }; if (timer) clearInterval(timer); timer = null; }, _config: function (c) { cfg = c; } };
+function makeUpdateNotice(language, install) {
+  const seen = new Set();
+  let dialog, banner, version;
+  function clear() {
+    if (dialog) dialog.remove();
+    if (banner) banner.remove();
+    dialog = banner = version = null;
+  }
+  return function present(next) {
+    if (!next) { clear(); return; }
+    if (!document.body || version === next) return;
+    clear();
+    version = next;
+    const labels = ({
+      en: ['Update available', 'Update now', 'Later'],
+      ar: ['يتوفر تحديث', 'حدّث الآن', 'لاحقًا']
+    })[language()] || ['Güncelleme var', 'Şimdi güncelle', 'Daha sonra'];
+    const title = labels[0] + ' · v' + next;
+    function button(label, action) {
+      const element = document.createElement('button');
+      element.type = 'button';
+      element.textContent = label;
+      element.onclick = action;
+      return element;
+    }
+    function apply() {
+      if (dialog && dialog.open) dialog.close();
+      install();
+    }
+    banner = button(title + ' · ' + labels[1], apply);
+    banner.style.cssText = 'position:fixed;inset-block-start:env(safe-area-inset-top,0px);inset-inline-start:50%;transform:translateX(-50%);z-index:2147483646;max-width:90vw;background:#153052;color:white;border:1px solid #9ab7d9;border-radius:6px;padding:6px 12px;cursor:pointer;-webkit-app-region:no-drag';
+    banner.dir = 'auto';
+    document.body.appendChild(banner);
+    if (seen.has(next)) return;
+    dialog = document.createElement('dialog');
+    dialog.style.cssText = 'position:fixed;inset:0;margin:auto;width:max-content;height:max-content;max-width:90vw;border-radius:12px;padding:20px;z-index:2147483647;-webkit-app-region:no-drag';
+    dialog.setAttribute('aria-label', title);
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    dialog.append(heading, button(labels[1], apply), button(labels[2], () => dialog.close()));
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    seen.add(next);
+  };
+}
   FC.updater = api;
+
+  if (g.document) {
+    const present = makeUpdateNotice(() => FC.i18n ? FC.i18n.lang() : 'tr', () => api.run().catch(() => {}));
+    function reflect(s) {
+      if (!g.document.body) return;
+      if (s.status === 'none' || s.status === 'done') present(null);
+      else if (s.plan && ['available', 'queued', 'ready'].includes(s.status)) present(s.plan.version);
+    }
+    subscribe(reflect);
+    if (!g.document.body) g.document.addEventListener('DOMContentLoaded', () => reflect(snapshot()), {once:true});
+  }
+
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -1300,6 +1458,37 @@
   var api = { count: count, get: get, data: data, setProject: setProject, onChange: onChange, wrapFetch: wrapFetch, card: card, msToReset: msToReset, today: today, LIMIT: LIMIT, PROVIDERS: PROVIDERS, _config: function (c) { cfg = c; } };
   FC.usage = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- ai-models.js ---- */
+/* Belge okuma modelleri. Uygulamalar kendi sağlayıcı erişimini ve fatura kurallarını yönetir. */
+(function (g) {
+  'use strict';
+  var FC = g.FC = g.FC || {};
+  var preferred = 'gemini-4-hydrogen';
+  var fallback = Object.freeze(['gemini-flash-latest', 'gemini-pro-latest']);
+  var languages = Object.freeze(['tr', 'en', 'ar']);
+
+  function geminiCandidates(available) {
+    var candidates = new Set(Array.isArray(available) ? available : []);
+    var selected = [preferred].concat(fallback);
+    // Herhangi bir sağlayıcı modelini otomatik seçme. Bunlar PDF/görsel belge girişini destekleyen modellerdir.
+    ['gemini-4-neon', 'gemini-4-carbon', 'gemini-3.8-flash'].forEach(function (name) {
+      if (candidates.has(name)) selected.push(name);
+    });
+    return selected;
+  }
+
+  function offlineOptions(host) {
+    return { langs: languages.slice(), quality: host === 'android' ? 'hizli' : 'kaliteli' };
+  }
+
+  FC.aiModels = Object.freeze({
+    document: Object.freeze({
+      online: Object.freeze({ provider: 'gemini', preferred: preferred, candidates: geminiCandidates }),
+      offline: Object.freeze({ engine: 'PP-OCRv5', fallback: 'Tesseract', options: offlineOptions })
+    })
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ---- onboarding.js ---- */
@@ -2216,7 +2405,15 @@
       var v = o.version || (FC.host && FC.host.version()) || '';
       c.appendChild(ui.el('p.card-desc', null, [T('fc.settings.version') + ' ', ui.el('span.version-badge', { text: 'v' + v, style: 'margin:0' })]));
       var row = ui.el('div.fc-row');
-      if (FC.updater) row.appendChild(ui.el('button.btn.small', { type: 'button', html: ui.icon('download') + ui.esc(T('fc.update.check')), onclick: function () { FC.updater.check().then(function (p) { FC.ui.toast(p ? T('fc.update.avail', { v: p.version }) : FC.updater.state().error ? FC.updater.errorText(FC.updater.state().error) : T('fc.update.none', { v: v }), p ? 'info' : ''); }); } }));
+      if (FC.updater) row.appendChild(ui.el('button.btn.small', {
+        type: 'button', html: ui.icon('download') + ui.esc(T('fc.update')),
+        onclick: async function () {
+          try { await FC.updater.run(); } catch (_) {}
+          var status = FC.updater.state();
+          if (status.error) FC.ui.toast(FC.updater.errorText(status.error), 'error');
+          else if (status.status === 'none') FC.ui.toast(T('fc.update.none', { v: v }));
+        }
+      }));
       if (FC.whatsnew) row.appendChild(FC.whatsnew.button());
       if (FC.onboarding && o.onboarding !== false) row.appendChild(FC.onboarding.button(o.onboarding || {}));
       c.appendChild(row);
@@ -2260,6 +2457,8 @@
   var FC = g.FC = g.FC || {};
   function T(k, v) { return FC.t(k, v); }
 
+  var promptedVersions = new Set();
+  var openUpdatePrompt = null;
   function mount(parent, o) {
     o = o || {};
     var ui = FC.ui, el = ui.el, icon = ui.icon, h = FC.host;
@@ -2308,10 +2507,28 @@
       function busy(s) { return ['downloading', 'verifying', 'installing', 'restarting'].indexOf(s) >= 0; }
       function drawUpdate() {
         var s = us.status, p = us.plan;
+        var available = p && (s === 'available' || s === 'ready');
+        if (available && !promptedVersions.has(p.version) && document.body) {
+          promptedVersions.add(p.version);
+          if (openUpdatePrompt) openUpdatePrompt.close();
+          openUpdatePrompt = ui.modal({
+            title: T('fc.update.avail', { v: p.version }),
+            dismiss: false,
+            buttons: [
+              { label: T('fc.update.later') },
+              { label: T('fc.ann.update'), cls: 'primary', onClick: function () {
+                FC.updater.run().catch(drawUpdate);
+              } }
+            ],
+            onClose: function () { openUpdatePrompt = null; }
+          });
+        } else if (openUpdatePrompt && (s === 'done' || s === 'none')) {
+          openUpdatePrompt.close();
+        }
         var bgBusy = us.bg && !showResult && (busy(s) || s === 'queued');   // arka planda indiriliyor: kullanıcıyı rahatsız etme
         ub.className = 'btn small top-act update-act' + (s === 'available' || s === 'ready' ? ' avail' : '') + ((busy(s) && !bgBusy) || s === 'checking' ? ' busy' : '');
         ub.disabled = busy(s) && !us.bg;
-        ub.innerHTML = icon(s === 'checking' ? 'sync' : 'download', s === 'checking' ? 'fc-spin' : '') + '<span class="top-act-label">' + ui.esc(T('fc.update')) + '</span>' + (s === 'available' || s === 'ready' ? '<span class="update-dot"></span>' : '');
+        ub.innerHTML = icon(s === 'checking' ? 'sync' : 'download', s === 'checking' ? 'fc-spin' : '') + '<span class="top-act-label">' + ui.esc(available ? T('fc.update.avail', { v: p.version }) : T('fc.update')) + '</span>' + (s === 'available' || s === 'ready' ? '<span class="update-dot"></span>' : '');
         var tip = s === 'ready' && p ? T('fc.update.ready', { v: p.version }) : s === 'available' && p ? T('fc.update.avail', { v: p.version }) : s === 'none' ? T('fc.update.none', { v: us.current }) : T('fc.update.check');
         ub.title = tip; ub.setAttribute('aria-label', tip);
         floatBtns.innerHTML = '';
@@ -2339,16 +2556,20 @@
             pbox.el.querySelector('.update-detail').textContent = T('fc.update.press') + ' · ' + FC.progress.mb(p.size) + (p.mode === 'patch' ? ' · ' + T('fc.update.patchMode') : '');
             floatBtns.appendChild(el('button.btn.small.primary', { type: 'button', html: icon('download') + ui.esc(T('fc.update')), onclick: function () { FC.updater.run().catch(function () {}); } }));
           } else if (s === 'none') { pbox.busy(T('fc.update.none', { v: us.current })); pbox.el.querySelector('.update-bar').hidden = true; }
-          else if (s === 'error' || us.error) { pbox.busy(FC.updater.errorText(us.error)); pbox.el.querySelector('.update-bar').hidden = true; floatBtns.appendChild(el('button.btn.small', { type: 'button', text: T('fc.retry'), onclick: function () { FC.updater.check(); } })); }
+          else if (s === 'error' || us.error) { pbox.busy(FC.updater.errorText(us.error)); pbox.el.querySelector('.update-bar').hidden = true; floatBtns.appendChild(el('button.btn.small', { type: 'button', text: T('fc.retry'), onclick: updateNow })); }
           if (s !== 'checking' && s !== 'available') { clearTimeout(hideT); hideT = setTimeout(function () { showResult = false; float.hidden = true; }, 5000); }
         } else float.hidden = true;
         var bb = pbox.el.querySelector('.update-bar'); if (bb && (busy(s) || s === 'checking')) bb.hidden = false;
       }
-      ub.addEventListener('click', function () {
-        if (us.status === 'available' || us.status === 'ready') { showResult = false; FC.updater.run().catch(function () { showResult = true; drawUpdate(); }); }
-        else if (us.bg) { showResult = true; drawUpdate(); }   // arka plandaki indirmenin ilerlemesini göster
-        else { showResult = true; FC.updater.check(); drawUpdate(); }
-      });
+      function updateNow() {
+        clearTimeout(hideT);
+        showResult = true;
+        if (!us.bg && !busy(us.status) && us.status !== 'checking') {
+          FC.updater.run().catch(function () { showResult = true; drawUpdate(); });
+        }
+        drawUpdate();
+      }
+      ub.addEventListener('click', updateNow);
       g.document.addEventListener('mousedown', function (e) { if (showResult && !wrap.contains(e.target)) { showResult = false; drawUpdate(); } });
       FC.updater.subscribe(function (s) { us = s; drawUpdate(); });
       redraws.push(drawUpdate);
