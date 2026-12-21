@@ -1,4 +1,9 @@
 {
+  "2.2.2": {
+    "tr": "CV dil sürümlerini karşılaştırın.",
+    "en": "Compare language versions of a CV.",
+    "ar": "قارن نسخ السيرة الذاتية بلغات مختلفة."
+  },
   "2.2.1": {
     "tr": "Windows uygulamasında Ctrl+F ile ekrandaki kelimeleri arayabilirsiniz.",
     "en": "Use Ctrl+F to find words on the current screen in the Windows app.",

@@ -495,6 +495,7 @@ function contentPanel() {
   const wrap = h('div', { class: 'panel' });
   const banner = Pro.banner();
   if (banner) wrap.append(banner);
+  wrap.append(h('button', { type: 'button', class: 'btn', onclick: compareCvLanguages }, t('cv.languageCompare')));
   wrap.append(photoCard(), personalCard());
 
   const list = h('div', { class: 'section-list' }, cv.sections.map((s, i) => sectionCard(s, i)));
@@ -502,6 +503,46 @@ function contentPanel() {
   wrap.append(h('h4', { class: 'group-title' }, t('sections')), list);
   wrap.append(h('button', { class: 'btn add-section', onclick: (e) => addSectionMenu(e.currentTarget) }, '＋ ' + t('addSection')));
   return wrap;
+}
+
+function compareCvLanguages() {
+  const langs = ['tr', 'en', 'ar'];
+  const picks = langs.map(lang => {
+    const preferred = S.cvs.find(cv => cv.lang === lang);
+    const select = h('select', { class: 'input' }, h('option', { value: '' }, '—'), ...S.cvs.map(cv =>
+      h('option', { value: cv.id }, Pro.cvLabel(cv))));
+    select.value = preferred?.id || '';
+    return select;
+  });
+  const results = h('div');
+  function draw() {
+    const cvs = picks.map(select => S.cvs.find(cv => cv.id === select.value));
+    const enabled = cvs.filter(Boolean);
+    const keys = new Map();
+    const hasText = value => String(value ?? '').trim().length > 0;
+    const activeSections = cv => cv.sections.filter(section => section.visible !== false);
+    for (const field of PERSONAL_FIELDS) {
+      const read = cv => cv.personal[field.k]?.visible !== false && hasText(cv.personal[field.k]?.value);
+      if (enabled.some(read)) keys.set(t('field.' + field.k), read);
+    }
+    for (const [type, group] of Object.entries(SECTION_TYPES)) {
+      for (const field of group.fields.filter(field => field.type !== 'check')) {
+        const read = cv => activeSections(cv).some(section => section.type === type && section.items.some(item => item.visible !== false && hasText(item[field.k])));
+        if (enabled.some(read)) keys.set(`${t('sec.' + type)} · ${t('field.' + field.k)}`, read);
+      }
+    }
+    const missing = [...keys].filter(([, read]) => enabled.some(cv => !read(cv)));
+    const body = missing.map(([label, read]) => h('tr', {}, h('th', { scope: 'row' }, label), ...cvs.map(cv =>
+      h('td', {}, cv ? (read(cv) ? '✓' : t('cv.languageMissing')) : '—'))));
+    results.replaceChildren(enabled.length < 2 ? h('p', { class: 'muted' }, t('cv.languagePick')) : missing.length
+      ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, t('sections')), ...langs.map(lang => h('th', {}, t('lang.' + lang))))), h('tbody', {}, ...body))
+      : h('p', { class: 'muted' }, t('cv.languageMatched')));
+  }
+  picks.forEach(select => { select.onchange = draw; });
+  draw();
+  modal({ title: t('cv.languageCompare'), wide: true, body: h('div', {},
+    h('div', { class: 'field-grid' }, ...picks.map((select, i) => h('label', {}, t('lang.' + langs[i]), select))), results),
+    buttons: [{ label: t('close'), action: close => close() }] });
 }
 
 function addSectionMenu(anchor) {

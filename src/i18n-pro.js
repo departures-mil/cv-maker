@@ -408,4 +408,7 @@
     },
   };
   for (const l of Object.keys(P)) Object.assign(I18N[l], P[l]);
+  Object.assign(I18N.tr, { 'cv.languageCompare': 'Dil sürümlerini karşılaştır', 'cv.languageMissing': 'Eksik', 'cv.languagePick': 'En az iki özgeçmiş sürümü seçin.', 'cv.languageMatched': 'Seçilen sürümlerde alan farkı yok.' });
+  Object.assign(I18N.en, { 'cv.languageCompare': 'Compare language versions', 'cv.languageMissing': 'Missing', 'cv.languagePick': 'Select at least two CV versions.', 'cv.languageMatched': 'The selected versions have the same fields filled.' });
+  Object.assign(I18N.ar, { 'cv.languageCompare': 'مقارنة النسخ اللغوية', 'cv.languageMissing': 'ناقص', 'cv.languagePick': 'اختر نسختين على الأقل من السيرة الذاتية.', 'cv.languageMatched': 'الحقول المعبأة متطابقة في النسخ المحددة.' });
 })();
