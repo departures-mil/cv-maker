@@ -3,6 +3,7 @@
 (function () {
   const P = {
     tr: {
+      'trn.default': 'Varsayılan', 'trn.cloud': 'Çevrimiçi VS Code modeli', 'trn.local': 'Yerel VS Code modeli', 'trn.offline': 'Yalnızca çevrimdışı çevir', 'trn.account': 'Sağlayıcı hesabı', 'trn.key': 'Hesap API anahtarı', 'trn.keyFailed': 'Anahtar kaydedilemedi',
       'trn.segments': 'Bölümler', 'trn.pending': 'Bekliyor',
       'trn.allow': 'Bu CV için {model} hizmetine metin göndermeye izin ver', 'trn.glossary': 'Sözlük', 'trn.manual': 'Kullanıcı düzeltmesi', 'trn.paused': 'Duraklatıldı', 'trn.complete': 'Tamamlandı', 'trn.unavailable': 'Model kullanılamıyor', 'trn.incomplete': 'Yanıt eksik', 'trn.resume': 'Devam et',
       tabAnalysis: 'Analiz ve YZ', 'backupReason.security': 'Şifreleme değişikliği öncesi', tabApps: 'Başvurular', create: 'Oluştur', validUntil: 'Geçerlilik:', 'lang.en.name': 'İngilizce',
@@ -151,6 +152,7 @@
       'prof.fill': 'Önerilen unvan ve becerilerle doldur (sonra düzenleyebilirsiniz)', 'prof.created': 'Yeni CV oluşturuldu. Boş alanları doldurun; Analiz ve YZ sekmesi eksikleri gösterir.',
     },
     en: {
+      'trn.default': 'Default', 'trn.cloud': 'Online VS Code model', 'trn.local': 'Local VS Code model', 'trn.offline': 'Translate offline only', 'trn.account': 'Provider account', 'trn.key': 'Account API key', 'trn.keyFailed': 'Could not save key',
       'trn.segments': 'Segments', 'trn.pending': 'Pending',
       'trn.allow': 'Allow sending this CV’s text to {model}', 'trn.glossary': 'Glossary', 'trn.manual': 'User correction', 'trn.paused': 'Paused', 'trn.complete': 'Complete', 'trn.unavailable': 'Model unavailable', 'trn.incomplete': 'Incomplete response', 'trn.resume': 'Resume',
       tabAnalysis: 'Analysis & AI', 'backupReason.security': 'Before encryption change', tabApps: 'Applications', create: 'Create', validUntil: 'Valid until', 'lang.en.name': 'English',
@@ -282,6 +284,7 @@
       'prof.fill': 'Fill in a suggested title and skills (you can edit them later)', 'prof.created': 'New CV created. Fill in the empty fields; the Analysis & AI tab shows what is missing.',
     },
     ar: {
+      'trn.default': 'افتراضي', 'trn.cloud': 'نموذج VS Code عبر الإنترنت', 'trn.local': 'نموذج VS Code المحلي', 'trn.offline': 'الترجمة دون اتصال فقط', 'trn.account': 'حساب المزوّد', 'trn.key': 'مفتاح API للحساب', 'trn.keyFailed': 'تعذر حفظ المفتاح',
       'trn.segments': 'المقاطع', 'trn.pending': 'قيد الانتظار',
       'trn.allow': 'السماح بإرسال نص هذه السيرة إلى {model}', 'trn.glossary': 'قاموس', 'trn.manual': 'تصحيح المستخدم', 'trn.paused': 'متوقف مؤقتاً', 'trn.complete': 'مكتمل', 'trn.unavailable': 'النموذج غير متاح', 'trn.incomplete': 'رد غير مكتمل', 'trn.resume': 'متابعة',
       tabAnalysis: 'التحليل والذكاء الاصطناعي', 'backupReason.security': 'قبل تغيير التشفير', tabApps: 'الطلبات', create: 'إنشاء', validUntil: 'صالحة حتى', 'lang.en.name': 'الإنجليزية',

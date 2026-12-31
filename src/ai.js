@@ -209,6 +209,32 @@ ${JSON.stringify(compactCv(cv)).slice(0, 10000)}`;
       else if (kind === 'i') { const s = cv.sections.find((x) => x.id === a); const it = s && s.items.find((x) => x.id === b); if (it && c in it) it[c] = v; }
     }
   }
+  let translationModels = [];
+  async function loadTranslationModels() {
+    translationModels = await g.api.translationModels();
+  }
+  function translationConfig(via) {
+    const candidates = translationModels.filter(m => m.via === via);
+    const selected = S().get('translation.' + via);
+    if (selected) return candidates.find(m => m.id === selected);
+    const preferred = via === 'cloud' ? 'DeepSeek-V4.1-Flash-1214-UNCENSORED' : 'qwen3.5-9b';
+    return candidates.find(m => m.model === preferred && (via === 'cloud' || new URL(m.url).port === '18234'));
+  }
+  function translationAccount(config) {
+    return S().get('translation.account.' + JSON.stringify([config.service, new URL(config.url).origin]), '');
+  }
+  async function requestSegment(config, prompt, system, signal) {
+    signal.throwIfAborted();
+    const token = crypto.randomUUID();
+    const cancel = () => g.api.cancelTranslation(token);
+    signal.addEventListener('abort', cancel, { once: true });
+    try {
+      const answer = await g.api.translationSegment({ id: config.id, token, account: translationAccount(config), prompt, system });
+      signal.throwIfAborted();
+      if (answer.error) throw new Error(answer.error);
+      return answer;
+    } finally { signal.removeEventListener('abort', cancel); }
+  }
   // Each field is an independently validated translation segment.
   async function translateSegments(cv, from, to, aviation, job) {
     const entries = Object.entries(collectStrings(cv));
@@ -228,20 +254,19 @@ ${JSON.stringify(compactCv(cv)).slice(0, 10000)}`;
       let committed = false;
       for (const via of ['cloud', 'local']) {
         job.signal.throwIfAborted();
-        const config = via === 'cloud' ? cloud() : local();
+        const config = translationConfig(via);
         if (!config) continue;
-        if (via === 'cloud' && (!Object.hasOwn(MODELS, config.provider) || !job.allowed(config) || navigator.onLine === false)) continue;
-        if (via === 'local' && !/^http:\/\/(127\.0\.0\.1|localhost):11434\/?$/.test(config.url)) continue;
-        const source = { via, provider: via === 'cloud' ? config.provider : 'ollama', model: config.model || MODELS[config.provider] };
-        const signal = AbortSignal.any([job.signal, AbortSignal.timeout(job.timeout || 60000),
+        if (via === 'cloud' && (S().get('translation.offline') || !job.allowed(config) || navigator.onLine === false)) continue;
+        const source = { via, provider: config.provider, model: config.model };
+        const signal = AbortSignal.any([job.signal, AbortSignal.timeout(job.timeout || (via === 'local' ? 240000 : 60000)),
           ...(via === 'cloud' ? [job.permissionSignal()] : [])]);
         job.progress(index + 1, entries.length, source);
         let result;
         try {
-          const askModel = via === 'cloud' ? callCloud : callLocal;
-          signal.throwIfAborted();
-          const raw = await askModel(config, prompt, { ...options, signal, report: model => { source.model = model; } });
-          signal.throwIfAborted();
+          const answer = await requestSegment(config, prompt, options.system, signal);
+          const raw = answer.text;
+          source.model = answer.model || (config.model + ' (?)');
+          job.progress(index + 1, entries.length, source);
           let data;
           try { data = JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new Error('INCOMPLETE'); }
           if (!data || Object.keys(data).length !== 1 || typeof data[key] !== 'string' || !data[key].trim()) throw new Error('INCOMPLETE');
@@ -274,5 +299,5 @@ ${JSON.stringify(compactCv(cv)).slice(0, 10000)}`;
     return { map, via: 'offline', total: Object.keys(all).length, done, left };
   }
 
-  g.AIX = { mode, available, ask, askJson, parseJson, improveText, improveOffline, tailor, coverLetter, coverLetterOffline, translateSegments, translateOffline, collectStrings, applyStrings, compactCv, MODELS, cloud, local, VERBS };
+  g.AIX = { loadTranslationModels, translationConfig, translationAccount, get translationModels() { return translationModels; }, mode, available, ask, askJson, parseJson, improveText, improveOffline, tailor, coverLetter, coverLetterOffline, translateSegments, translateOffline, collectStrings, applyStrings, compactCv, MODELS, cloud, local, VERBS };
 })(window);

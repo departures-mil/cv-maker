@@ -87,6 +87,7 @@ try {
 if (process.platform === 'win32') app.setAppUserModelId('com.cvmaker.desktop');
 
 let win;
+require('./lib/translation').registerTranslation(ipcMain, app, safeStorage, () => win);
 
 function createWindow() {
   win = new BrowserWindow(fc.windowOptions({

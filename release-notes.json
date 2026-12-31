@@ -1,4 +1,9 @@
 {
+  "2.2.6": {
+    "tr": "CV çevirisi VS Code hizmet ve model seçimlerini kullanır. Yerel çalışma, hesaba özel anahtar ve bölüm başına kaynak gösterimi desteklenir.",
+    "en": "CV translation uses configured VS Code endpoints with model selection, offline mode, account keys and per-segment model reporting.",
+    "ar": "تستخدم ترجمة السيرة نماذج VS Code مع اختيار الخدمة والعمل دون اتصال ومفاتيح الحساب وعرض مصدر كل مقطع."
+  },
   "2.2.5": {
     "tr": "CV çevirisi bölüm bölüm kaydedilir. Kullanılan kaynakları görebilir, çevrimiçi gönderime izin verebilir ve kesilen çeviriye devam edebilirsiniz.",
     "en": "CV translations save each segment and show its source. Control online sending and resume interrupted translations.",

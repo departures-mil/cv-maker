@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const code = name => fs.readFileSync(path.join(__dirname, '../src', name), 'utf8');
 
-function fixture() {
+async function fixture() {
   const calls = [];
   const cvs = [{ id: 'src', name: 'Synthetic', lang: 'en', updatedAt: 1, customFields: [],
     personal: { jobTitle: { value: 'A' }, address: { value: 'B' }, nationality: { value: 'C' }, gender: { value: 'D' } }, sections: [] }];
@@ -19,19 +19,29 @@ function fixture() {
     t: k => k, document: { querySelectorAll: () => [] }, renderEditor() {}, renderPreview() {}, dataDoc: () => ({ cvs }),
     api: { saveCvs: async () => true }, h: (tag, attrs) => { const el = { tag, ...attrs }; controls.push(el); return el; } };
   env.window = env;
-  env.fetch = async (url, opts) => {
-    const local = url.includes('127.0.0.1');
-    const messages = JSON.parse(opts.body).messages;
-    const input = JSON.parse(messages.at(-1).content.split('\n').at(-1));
+  const models = [{ via: 'cloud', provider: 'translation.example', service: 'Synthetic remote', model: 'DeepSeek-V4.1-Flash-1214-UNCENSORED', id: 'remote', url: 'https://translation.example/v1/chat/completions' },
+    { via: 'local', provider: '127.0.0.1:18234', service: 'Synthetic GGUF', model: 'qwen3.5-9b', id: 'local', url: 'http://127.0.0.1:18234/v1/chat/completions' }];
+  env.URL = URL;
+  env.crypto = require('node:crypto');
+  env.api.translationModels = async () => models;
+  const requests = new Map();
+  env.api.cancelTranslation = token => requests.get(token)?.abort();
+  env.api.translationSegment = async ({ id, prompt, token }) => {
+    const local = id === 'local';
+    const input = JSON.parse(prompt.split('\n').at(-1));
     const [key, value] = Object.entries(input)[0];
     calls.push([local ? 'local' : 'cloud', value]);
-    const answer = await env.reply(local, value, key, opts.signal);
-    return { ok: true, json: async () => local ? { model: 'actual-local', message: { content: answer } } :
-      { model: 'actual-cloud', choices: [{ message: { content: answer } }] } };
+    const controller = new AbortController();
+    requests.set(token, controller);
+    try {
+      const text = await env.reply(local, value, key, controller.signal);
+      return { model: local ? 'actual-local' : 'actual-cloud', text };
+    } finally { requests.delete(token); }
   };
   env.reply = async (_, value, key) => JSON.stringify({ [key]: 'translated-' + value });
   vm.createContext(env);
   vm.runInContext(code('ai.js'), env);
+  await env.AIX.loadTranslationModels();
   vm.runInContext(code('pro.js') + '\nglobalThis.pro = Pro;', env);
   const consent = (checked) => {
     // Use the same checkbox handler as the translation panel.
@@ -42,7 +52,7 @@ function fixture() {
 }
 
 test('checkpoints survive incomplete output, correction, interrupted cloud and return on the next segment', async () => {
-  const f = fixture();
+  const f = await fixture();
   const ok = f.env.reply;
   f.env.reply = (local, v, k) => v === 'B' ? '{}' : ok(local, v, k);
   await f.run();
@@ -63,11 +73,11 @@ test('checkpoints survive incomplete output, correction, interrupted cloud and r
 });
 
 test('revocation drops in-flight cloud output, cancellation preserves local checkpoints and order', async () => {
-  const f = fixture();
-  f.settings['ai.local'].on = false;
+  const f = await fixture();
+  f.settings['translation.local'] = 'missing';
   await f.run();
   assert.equal(f.cvs[1].translation.state, 'unavailable');
-  f.settings['ai.local'].on = true;
+  delete f.settings['translation.local'];
   f.consent(true);
   const ok = f.env.reply;
   f.env.reply = (local, v, k) => {
@@ -91,7 +101,7 @@ test('revocation drops in-flight cloud output, cancellation preserves local chec
 });
 
 test('glossary source and timeout fallback use one record per field', async () => {
-  const f = fixture();
+  const f = await fixture();
   f.env.AV.glossaryTranslate = v => v === 'A' ? 'approved A' : null;
   const ok = f.env.reply;
   f.env.reply = (local, v, k, signal) => !local && v === 'B'
@@ -103,6 +113,63 @@ test('glossary source and timeout fallback use one record per field', async () =
     saved: () => false, allowed: () => true, signal, permissionSignal: () => signal, timeout: 30,
     commit: (key, input, output, source) => sources.push(source.provider), progress() {},
   });
-  assert.deepEqual(sources, ['glossary', 'ollama', 'openai', 'openai']);
+  assert.deepEqual(sources, ['glossary', '127.0.0.1:18234', 'translation.example', 'translation.example']);
   assert.equal(result, 'complete');
+});
+
+test('explicit offline mode uses the selected local model even with a valid online grant', async () => {
+  const f = await fixture();
+  f.settings['translation.offline'] = true;
+  f.settings['translation.local'] = 'local';
+  const cv = { personal: { jobTitle: { value: 'Volunteer language tutor' } }, sections: [] };
+  const signal = new AbortController().signal;
+  const state = await f.env.AIX.translateSegments(cv, 'en', 'tr', false, {
+    saved: () => false, allowed: () => true, permissionSignal: () => signal, signal, progress() {}, commit() {},
+  });
+  assert.equal(state, 'complete');
+  assert.deepEqual(f.calls, [['local', 'Volunteer language tutor']]);
+});
+
+test('Windows customendpoint catalog and transport use only selected model URL and scoped app credentials', async t => {
+  const os = require('node:os');
+  const { EventEmitter } = require('node:events');
+  const { readModels, registerTranslation } = require('../lib/translation');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-language-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const dir = path.join(root, 'Code/User');
+  fs.mkdirSync(dir, { recursive: true });
+  const url = 'https://translation.example/synthetic/chat/completions';
+  const group = { vendor: 'customendpoint', name: 'Practice', apiKey: '${secret:fixture}', models: [
+    { id: 'practice', url }, { id: 'practice2', url }, { id: 'bad', url: 'http://example.com/plain' },
+  ] };
+  const file = path.join(dir, 'chatLanguageModels.json');
+  const config = '// synthetic language practice\n' + JSON.stringify([group]);
+  fs.writeFileSync(file, config);
+  const models = readModels(root);
+  assert.equal(models.length, 2);
+  assert.ok(!JSON.stringify(models).includes('secret:fixture'));
+  const handlers = {};
+  const sender = Object.assign(new EventEmitter(), { mainFrame: {} });
+  const event = { sender, senderFrame: sender.mainFrame };
+  registerTranslation({ handle: (k,v) => handlers[k] = v, on: (k,v) => handlers[k] = v },
+    { getPath: () => root }, { isEncryptionAvailable: () => true, encryptString: v => Buffer.from(v), decryptString: v => v.toString() },
+    () => ({ webContents: sender }));
+  handlers['translation:key'](event, { id: models[0].id, account: 'student', key: 'synthetic-token' });
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (endpoint, options) => {
+    requests.push({ endpoint, options });
+    return { ok: true, json: async () => ({ model: 'actual-practice', choices: [
+      { finish_reason: 'stop', message: { content: '{"role":"Dil öğrencisi"}' } }] }) };
+  });
+  for (const account of ['student', 'other']) {
+    const answer = await handlers['translation:segment'](event, { id: models[1].id, token: account,
+      account, system: 'Translate into Turkish', prompt: '{"role":"Language student"}' });
+    assert.equal(answer.model, 'actual-practice');
+  }
+  assert.equal(requests[0].endpoint, url);
+  assert.equal(requests[0].options.redirect, 'error');
+  assert.equal(JSON.parse(requests[0].options.body).model, 'practice2');
+  assert.equal(requests[0].options.headers.Authorization, 'Bearer synthetic-token');
+  assert.equal(requests[1].options.headers.Authorization, undefined);
+  assert.equal(fs.readFileSync(file, 'utf8'), config);
 });

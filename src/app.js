@@ -164,6 +164,7 @@ function changed(structural = false) {
 
 async function boot() {
   S.info = await api.info();
+  await AIX.loadTranslationModels();
   const stored = await api.load();
   S.settings = Object.assign({}, DEFAULT_SETTINGS, stored.settings || {});
   // Dil: ortak çekirdekte seçilmişse o (üst çubuktaki dil düğmesi), yoksa settings.json, yoksa sistem dili.

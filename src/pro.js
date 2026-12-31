@@ -459,10 +459,44 @@ const Pro = (() => {
   /* ---------------------------------------------------------------- çeviri kopyası ---------- */
   let runningTranslation = null;
   const grants = new Map();
-  function providerId(config) { return JSON.stringify([config.provider, config.model || AIX.MODELS[config.provider], config.key]); }
+  function providerId(config) { return JSON.stringify([config.id, AIX.translationAccount(config)]); }
+  function translationControls() {
+    const storage = FC.storage;
+    function changed(key, value) {
+      storage.set(key, value);
+      grants.clear();
+      runningTranslation?.permission.abort();
+      renderEditor();
+    }
+    const fields = ['cloud', 'local'].map(via => {
+      const select = h('select', { onchange: () => changed('translation.' + via, select.value) },
+        h('option', { value: '' }, t('trn.default') + ' · ' + (via === 'cloud' ? 'DeepSeek-V4.1-Flash-1214-UNCENSORED' : 'qwen3.5-9b')),
+        AIX.translationModels.filter(m => m.via === via).map(m =>
+          h('option', { value: m.id }, m.service + ' · ' + m.model)));
+      select.value = storage.get('translation.' + via, '');
+      return h('label', null, t('trn.' + via), select);
+    });
+    const offline = h('input', { type: 'checkbox', checked: storage.get('translation.offline'), onchange: () => changed('translation.offline', offline.checked) });
+    const remote = AIX.translationConfig('cloud');
+    if (remote && !storage.get('translation.offline')) {
+      const account = h('input', { value: AIX.translationAccount(remote), onchange: () =>
+        changed('translation.account.' + JSON.stringify([remote.service, new URL(remote.url).origin]), account.value.trim()) });
+      const key = h('input', { type: 'password', autocomplete: 'new-password' });
+      fields.push(h('label', null, t('trn.account'), account), h('label', null, t('trn.key'), key),
+        h('button', { class: 'btn small', onclick: async () => {
+          if (!key.value) return;
+          try {
+            grants.clear(); runningTranslation?.permission.abort();
+            await api.translationKey({ id: remote.id, account: AIX.translationAccount(remote), key: key.value });
+            key.value = ''; renderEditor(); toast(t('saved'), 'ok');
+          } catch { toast(t('trn.keyFailed')); }
+        } }, t('save')));
+    }
+    return h('div', { class: 'field' }, fields, h('label', null, offline, t('trn.offline')));
+  }
   function permissionControl(id) {
-    const config = AIX.cloud();
-    if (!config) return null;
+    const config = AIX.translationConfig('cloud');
+    if (!config || FC.storage.get('translation.offline')) return null;
     const selection = providerId(config);
     const check = h('input', { type: 'checkbox', checked: grants.get(id) === selection, onchange: () => {
       if (check.checked) {
@@ -474,7 +508,7 @@ const Pro = (() => {
         if (runningTranslation?.id === id) runningTranslation.permission.abort();
       }
     } });
-    return h('label', { class: 'ed-check' }, check, t('trn.allow', { model: config.provider + ' / ' + (config.model || AIX.MODELS[config.provider]) }));
+    return h('label', { class: 'ed-check' }, check, t('trn.allow', { model: config.service + ' · ' + config.provider + ' / ' + config.model }));
   }
   function trackTranslationEdits(cv) {
     const job = cv.translation;
@@ -527,7 +561,7 @@ const Pro = (() => {
     return h('div', { class: 'ed-card open static' },
       h('div', { class: 'ed-card-head static' }, h('span', { class: 'ed-card-icon' }, '🌐'), h('span', { class: 'ed-card-title' }, t('trn.title'))),
       h('div', { class: 'ed-card-body' },
-        h('p', { class: 'muted small' }, t('trn.desc')), translationStatus(cv), permissionControl(cv.id),
+        h('p', { class: 'muted small' }, t('trn.desc')), translationControls(), translationStatus(cv), permissionControl(cv.id),
         h('div', { class: 'row-btns' }, ['tr', 'en', 'ar'].filter((l) => l !== from).map((l) => {
           const b = h('button', { class: 'btn', onclick: () => busyBtn(b, () => translateTo(cv, l)) }, `${t('trn.to')} ${t('lang.' + l)}`);
           return b;

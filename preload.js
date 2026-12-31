@@ -6,6 +6,10 @@ require('./cekirdek/electron/fc-preload.js');
 
 contextBridge.exposeInMainWorld('api', {
   shell: 'fc',
+  translationModels: () => ipcRenderer.invoke('translation:models'),
+  translationKey: data => ipcRenderer.invoke('translation:key', data),
+  translationSegment: data => ipcRenderer.invoke('translation:segment', data),
+  cancelTranslation: token => ipcRenderer.send('translation:cancel', token),
   info: () => ipcRenderer.invoke('app:info'),
   openDataDir: () => ipcRenderer.send('app:openDataDir'),
   listBackups: () => ipcRenderer.invoke('backup:list'),

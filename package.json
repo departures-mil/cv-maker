@@ -1,7 +1,7 @@
 {
   "name": "cv-maker",
   "productName": "CV Maker",
-  "version": "2.2.5",
+  "version": "2.2.6",
   "description": "CV Maker",
   "main": "main.js",
   "private": true,
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "docx": "^9.14.0",
+    "jsonc-parser": "^3.3.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^3.11.174",
     "qrcode-generator": "^1.4.4"
