@@ -237,7 +237,7 @@ ${JSON.stringify(compactCv(cv)).slice(0, 10000)}`;
   }
   // Each field is an independently validated translation segment.
   async function translateSegments(cv, from, to, aviation, job) {
-    const entries = Object.entries(collectStrings(cv));
+    const entries = Object.entries(job.inputs || collectStrings(cv));
     const options = { system: 'Translate faithfully. Preserve names, qualifications, dates and numbers.' +
       (aviation ? ' Use official civil aviation terminology.' : ''), json: true, temperature: 0.2, maxTokens: 4000 };
     for (const [index, [key, input]] of entries.entries()) {

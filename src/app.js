@@ -206,7 +206,7 @@ async function boot() {
     const mg = S.info.migration;
     setTimeout(() => toast(t('migrated', { n: mg.total, added: mg.added + mg.updated }), 'ok', 9000), 1200);
   }
-  if (!saveLocked) gcAttachments();
+  if (!saveLocked) { gcAttachments(); await Pro.resumeTranslation(); }
   if (stored.cvsError) setTimeout(() => modal({ title: t('sec.lockedTitle'), body: h('p', null, t('sec.lockedBody', { dir: S.info.dataDir })), buttons: [{ label: t('openFolder'), action: () => api.openDataDir() }, { label: t('ok'), kind: 'primary' }] }), 800);
   // 2.2: belge geçerlilik ve başvuru hatırlatmaları, sürüm geçmişinin ilk anlık görüntüsü
   setTimeout(() => { Pro.remindExpiry(); Apps.remindApps(); if (!saveLocked) Apps.forceSnap(); }, 2500);

@@ -173,3 +173,20 @@ test('Windows customendpoint catalog and transport use only selected model URL a
   assert.equal(requests[1].options.headers.Authorization, undefined);
   assert.equal(fs.readFileSync(file, 'utf8'), config);
 });
+
+test('a reopened renderer resumes the saved revision with fresh permissions and original input order', async () => {
+  const before = await fixture();
+  const writes = [];
+  before.env.api.saveCvs = async data => writes.push(JSON.stringify(data.cvs));
+  await before.run();
+  const stored = writes.map(JSON.parse).find(rows => Object.keys(rows[1].translation.records).length === 1);
+  stored[1].personal.jobTitle.value = 'corrected';
+  stored[0].personal.address.value = 'updated after start';
+  stored[0].updatedAt++;
+  const after = await fixture();
+  after.cvs.splice(0, after.cvs.length, ...stored);
+  await after.env.pro.resumeTranslation();
+  assert.deepEqual(after.calls, [['local','B'],['local','C'],['local','D']]);
+  assert.equal(after.cvs[1].personal.jobTitle.value,'corrected');
+  assert.equal(after.cvs[1].translation.state,'complete');
+});

@@ -1,4 +1,9 @@
 {
+  "2.2.7": {
+    "tr": "Kesilen çeviri kayıtlı bölümler ve düzeltmeler korunarak cihazda sürdürülür.",
+    "en": "Resume interrupted translation from saved sections and edits on this device.",
+    "ar": "استئناف الترجمة من المقاطع والتعديلات المحفوظة على الجهاز."
+  },
   "2.2.6": {
     "tr": "CV çevirisi VS Code hizmet ve model seçimlerini kullanır. Yerel çalışma, hesaba özel anahtar ve bölüm başına kaynak gösterimi desteklenir.",
     "en": "CV translation uses configured VS Code endpoints with model selection, offline mode, account keys and per-segment model reporting.",

@@ -517,6 +517,7 @@ const Pro = (() => {
     for (const [key, input] of Object.entries(job.inputs)) {
       const value = current[key] ?? '';
       if (value !== (job.records[key]?.text ?? input)) {
+        job.revision = (job.revision || 0) + 1;
         job.records[key] = { text: value, source: { provider: 'manual', via: 'offline' } };
       }
     }
@@ -550,7 +551,7 @@ const Pro = (() => {
     } }, h('summary', null, t('trn.segments')), rows);
     return h('div', { class: 'banner' }, h('span', { 'data-translation-status': cv.id, role: 'status' }, progressText(cv)), details,
       src ? permissionControl(src.id) : null,
-      active ? h('button', { class: 'btn small', onclick: () => active.controller.abort() }, t('cancel')) :
+      active ? h('button', { class: 'btn small', onclick: () => { active.controller.abort(); job.state = 'paused'; job.revision = (job.revision || 0) + 1; api.saveCvs(dataDoc()); } }, t('cancel')) :
         src && job.state !== 'complete' ? h('button', { class: 'btn small', onclick: () => translateTo(src, job.to, cv) }, t('trn.resume')) : null);
   }
   function translateCard() {
@@ -574,15 +575,17 @@ const Pro = (() => {
     return !!(src && (src.updatedAt || 0) > (c.translation.at || 0));
   }
   async function translateTo(src, to, target) {
-    const from = src.lang && src.lang !== 'auto' ? src.lang : S.settings.uiLang;
+    let from = src.lang && src.lang !== 'auto' ? src.lang : S.settings.uiLang;
     if (saveLocked) return;
     if (runningTranslation) { toast(t('ai.working')); return; }
     target ||= S.cvs.find(c => c.translation?.of === src.id && c.translation.to === to && c.translation.records && c.translation.state !== 'complete');
     const snapshot = clone(src);
-    const inputs = AIX.collectStrings(snapshot);
     const previous = target?.translation;
+    const resume = previous?.revision && previous.state !== 'complete';
+    const inputs = resume ? previous.inputs : AIX.collectStrings(snapshot);
+    if (resume) from = previous.from;
     const edited = target ? AIX.collectStrings(target) : {};
-    const cv = target && previous.at === src.updatedAt ? target : clone(src);
+    const cv = target && (resume || previous.at === src.updatedAt) ? target : clone(src);
     const records = {};
     for (const [key, input] of Object.entries(inputs)) {
       const old = previous?.records?.[key];
@@ -594,7 +597,7 @@ const Pro = (() => {
       if (records[key]) AIX.applyStrings(cv, { [key]: records[key].text });
     }
     cv.lang = to;
-    cv.translation = { of: src.id, from, to, at: src.updatedAt, state: 'running', inputs, records };
+    cv.translation = { of: src.id, from, to, at: resume ? previous.at : src.updatedAt, state: 'running', inputs, records, revision:(previous?.revision || 0) + 1 };
     if (!target) {
       cv.coverLetters = [];
       cv.id = uid();
@@ -613,10 +616,10 @@ const Pro = (() => {
       }
     };
     try {
-      persistCvs();
+      await api.saveCvs(dataDoc());
       switchCv(cv.id);
       cv.translation.state = await AIX.translateSegments(snapshot, from, to, isAv(snapshot), {
-        signal: active.controller.signal,
+        inputs, signal: active.controller.signal,
         allowed: config => grants.get(src.id) === providerId(config),
         permissionSignal: () => active.permission.signal,
         saved: key => Object.hasOwn(records, key),
@@ -632,6 +635,7 @@ const Pro = (() => {
             source = { provider: 'manual', via: 'offline' };
           } else AIX.applyStrings(cv, { [key]: text });
           records[key] = { text, source };
+          cv.translation.revision++;
           cv.updatedAt = Date.now();
           await api.saveCvs(dataDoc());
           refresh();
@@ -643,8 +647,17 @@ const Pro = (() => {
     } finally {
       runningTranslation = null;
       grants.delete(src.id);
-      persistCvs();
+      if (!saveLocked) { cv.translation.revision++; await api.saveCvs(dataDoc()); }
       if (S.cur === cv) { renderEditor(); renderPreview(); }
+    }
+  }
+  async function resumeTranslation() {
+    for (const target of S.cvs) {
+      const job = target.translation;
+      if (job?.revision && job.state === 'running' && !saveLocked) {
+        const src = S.cvs.find(cv => cv.id === job.of);
+        if (src) await translateTo(src, job.to, target);
+      }
     }
   }
   /** İçerik sekmesinin üstünde: kaynak CV bu çeviriden sonra değiştiyse uyarı. */
@@ -742,6 +755,6 @@ const Pro = (() => {
 
   return {
     analyze, analysisPanel, updateBadge, openTab, reveal, improvable, improveField, fitPage, banner, cvLabel, stale, remindExpiry,
-    shareExport, pdfMeta, trackTranslationEdits, qrCard, datalist, coverLetterDialog, translateTo, issueText, fmtDate, fmtDay, aiErr, viaNote, busyBtn, isAv,
+    shareExport, pdfMeta, trackTranslationEdits, qrCard, datalist, coverLetterDialog, translateTo, resumeTranslation, issueText, fmtDate, fmtDay, aiErr, viaNote, busyBtn, isAv,
   };
 })();
