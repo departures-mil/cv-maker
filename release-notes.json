@@ -1,4 +1,9 @@
 {
+  "2.2.5": {
+    "tr": "CV çevirisi bölüm bölüm kaydedilir. Kullanılan kaynakları görebilir, çevrimiçi gönderime izin verebilir ve kesilen çeviriye devam edebilirsiniz.",
+    "en": "CV translations save each segment and show its source. Control online sending and resume interrupted translations.",
+    "ar": "تُحفظ ترجمة السيرة مقطعاً بمقطع مع عرض المصدر. يمكنك التحكم في الإرسال عبر الإنترنت واستئناف الترجمة المنقطعة."
+  },
   "2.2.4": {
     "tr": "Yeni sürüm bulunduğunda aynı oturumda yalnızca bir güncelleme penceresi gösterilir. Ertelenen güncelleme sonraki açılışta yeniden sunulur.",
     "en": "The application shows one prompt per update in each session. If you defer, it offers the update again on the next launch.",

@@ -18,7 +18,7 @@ const TOKENS = ['bg', 'bg-grid', 'panel', 'panel-solid', 'panel-hover', 'border'
 
 test('çekirdek kopyası: VERSION, dosyalar, sürüm', () => {
   const v = read('cekirdek/VERSION');
-  assert.match(v, /^ortak-cekirdek [0-9a-f]{40}\n/);
+  assert.match(v, /^ortak-cekirdek [0-9a-f]{40}\r?\n/);
   assert.strictEqual(read('src/cekirdek/VERSION'), v, 'ana süreç ve arayüz çekirdeği aynı commit');
   assert.match(read('cekirdek/electron/fc-electron-main.js'), /if \(isSetup\(meta\)\) \{/, 'win-setup exe app.asar olarak yazılmaz');
   assert.ok(!/tasklist \/FI/.test(read('cekirdek/electron/fc-electron-main.js')), 'güncelleme penceresiz (konsol betiği yok)');

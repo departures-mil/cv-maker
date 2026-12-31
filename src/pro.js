@@ -457,6 +457,68 @@ const Pro = (() => {
   }
 
   /* ---------------------------------------------------------------- çeviri kopyası ---------- */
+  let runningTranslation = null;
+  const grants = new Map();
+  function providerId(config) { return JSON.stringify([config.provider, config.model || AIX.MODELS[config.provider], config.key]); }
+  function permissionControl(id) {
+    const config = AIX.cloud();
+    if (!config) return null;
+    const selection = providerId(config);
+    const check = h('input', { type: 'checkbox', checked: grants.get(id) === selection, onchange: () => {
+      if (check.checked) {
+        grants.set(id, selection);
+        if (runningTranslation?.id === id && runningTranslation.permission.signal.aborted) runningTranslation.permission = new AbortController();
+      }
+      else {
+        grants.delete(id);
+        if (runningTranslation?.id === id) runningTranslation.permission.abort();
+      }
+    } });
+    return h('label', { class: 'ed-check' }, check, t('trn.allow', { model: config.provider + ' / ' + (config.model || AIX.MODELS[config.provider]) }));
+  }
+  function trackTranslationEdits(cv) {
+    const job = cv.translation;
+    if (!job?.records) return;
+    const current = AIX.collectStrings(cv);
+    for (const [key, input] of Object.entries(job.inputs)) {
+      const value = current[key] ?? '';
+      if (value !== (job.records[key]?.text ?? input)) {
+        job.records[key] = { text: value, source: { provider: 'manual', via: 'offline' } };
+      }
+    }
+  }
+  function describeSource(source) {
+    if (source.provider === 'glossary' || source.provider === 'manual') return t('trn.' + source.provider) + ' · offline';
+    return [source.provider, source.model, source.via === 'cloud' ? 'online' : 'offline'].join(' · ');
+  }
+  function progressText(cv) {
+    const job = cv.translation;
+    const records = Object.values(job.records);
+    const counts = new Map();
+    for (const record of records) {
+      const name = describeSource(record.source);
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    const active = runningTranslation?.cv === cv ? runningTranslation : null;
+    return [active?.step || t('trn.' + (job.state === 'running' ? 'paused' : job.state)),
+      records.length + '/' + Object.keys(job.inputs).length, ...Array.from(counts, ([name, n]) => name + ' × ' + n)].join(' | ');
+  }
+  function translationStatus(cv) {
+    const job = cv.translation;
+    if (!job?.records) return null;
+    const src = S.cvs.find(c => c.id === job.of);
+    const active = runningTranslation?.cv === cv ? runningTranslation : null;
+    const rows = h('ol');
+    const details = h('details', { ontoggle: () => {
+      if (!details.open) return;
+      rows.replaceChildren(...Object.entries(job.inputs).map(([key, input]) =>
+        h('li', null, input.slice(0, 60) + ' — ' + (job.records[key] ? describeSource(job.records[key].source) : t('trn.pending')))));
+    } }, h('summary', null, t('trn.segments')), rows);
+    return h('div', { class: 'banner' }, h('span', { 'data-translation-status': cv.id, role: 'status' }, progressText(cv)), details,
+      src ? permissionControl(src.id) : null,
+      active ? h('button', { class: 'btn small', onclick: () => active.controller.abort() }, t('cancel')) :
+        src && job.state !== 'complete' ? h('button', { class: 'btn small', onclick: () => translateTo(src, job.to, cv) }, t('trn.resume')) : null);
+  }
   function translateCard() {
     const cv = S.cur;
     const from = cvLang();
@@ -465,7 +527,7 @@ const Pro = (() => {
     return h('div', { class: 'ed-card open static' },
       h('div', { class: 'ed-card-head static' }, h('span', { class: 'ed-card-icon' }, '🌐'), h('span', { class: 'ed-card-title' }, t('trn.title'))),
       h('div', { class: 'ed-card-body' },
-        h('p', { class: 'muted small' }, t('trn.desc')),
+        h('p', { class: 'muted small' }, t('trn.desc')), translationStatus(cv), permissionControl(cv.id),
         h('div', { class: 'row-btns' }, ['tr', 'en', 'ar'].filter((l) => l !== from).map((l) => {
           const b = h('button', { class: 'btn', onclick: () => busyBtn(b, () => translateTo(cv, l)) }, `${t('trn.to')} ${t('lang.' + l)}`);
           return b;
@@ -479,41 +541,86 @@ const Pro = (() => {
   }
   async function translateTo(src, to, target) {
     const from = src.lang && src.lang !== 'auto' ? src.lang : S.settings.uiLang;
-    let res;
-    try {
-      res = await AIX.translateCv(src, from, to, isAv(src));
-    } catch (e) {
-      if (!(e && e.noAi)) aiErr(e);
-      res = AIX.translateOffline(src, from, to);
+    if (saveLocked) return;
+    if (runningTranslation) { toast(t('ai.working')); return; }
+    target ||= S.cvs.find(c => c.translation?.of === src.id && c.translation.to === to && c.translation.records && c.translation.state !== 'complete');
+    const snapshot = clone(src);
+    const inputs = AIX.collectStrings(snapshot);
+    const previous = target?.translation;
+    const edited = target ? AIX.collectStrings(target) : {};
+    const cv = target && previous.at === src.updatedAt ? target : clone(src);
+    const records = {};
+    for (const [key, input] of Object.entries(inputs)) {
+      const old = previous?.records?.[key];
+      const value = edited[key] ?? '';
+      const baseline = old?.text ?? previous?.inputs?.[key];
+      if (target && (baseline !== undefined ? value !== baseline : previous && !previous.records && value !== input)) {
+        records[key] = { text: value, source: { provider: 'manual', via: 'offline' } };
+      } else if (old && (old.source.provider === 'manual' || previous.inputs[key] === input)) records[key] = old;
+      if (records[key]) AIX.applyStrings(cv, { [key]: records[key].text });
     }
-    const cv = clone(src);
-    AIX.applyStrings(cv, res.map);
     cv.lang = to;
-    cv.translation = { of: src.id, from, to, at: src.updatedAt || Date.now(), via: res.via };
-    delete cv.coverLetters; cv.coverLetters = [];
-    if (target) {
-      cv.id = target.id; cv.name = target.name; cv.design = target.design; cv.createdAt = target.createdAt;
-      cv.updatedAt = Date.now();
-      S.cvs[S.cvs.indexOf(target)] = cv;
-    } else {
+    cv.translation = { of: src.id, from, to, at: src.updatedAt, state: 'running', inputs, records };
+    if (!target) {
+      cv.coverLetters = [];
       cv.id = uid();
       cv.name = `${src.name} (${to.toUpperCase()})`;
-      cv.createdAt = cv.updatedAt = Date.now();
+      cv.createdAt = Date.now();
       S.cvs.push(cv);
+    } else if (target !== cv) {
+      Object.assign(cv, { id: target.id, name: target.name, design: target.design, createdAt: target.createdAt, coverLetters: target.coverLetters });
+      S.cvs[S.cvs.indexOf(target)] = cv;
     }
-    persistCvs();
-    switchCv(cv.id);
-    if (res.via === 'offline') toast(t('trn.offlineDone', { n: res.done || 0, m: res.total }), 'info', 9000);
-    else toast(t('trn.done', { l: t('lang.' + to) }), 'ok', 6000);
+    const active = { id: src.id, cv, controller: new AbortController(), permission: new AbortController(), step: '' };
+    runningTranslation = active;
+    const refresh = () => {
+      for (const row of document.querySelectorAll('[data-translation-status]')) {
+        if (row.dataset.translationStatus === cv.id) row.textContent = progressText(cv);
+      }
+    };
+    try {
+      persistCvs();
+      switchCv(cv.id);
+      cv.translation.state = await AIX.translateSegments(snapshot, from, to, isAv(snapshot), {
+        signal: active.controller.signal,
+        allowed: config => grants.get(src.id) === providerId(config),
+        permissionSignal: () => active.permission.signal,
+        saved: key => Object.hasOwn(records, key),
+        progress(index, total, source) {
+          active.step = index + '/' + total + ' · ' + describeSource(source);
+          refresh();
+        },
+        async commit(key, input, text, source) {
+          if (saveLocked || !S.cvs.includes(cv)) { active.controller.abort(); active.controller.signal.throwIfAborted(); }
+          const current = AIX.collectStrings(cv)[key] ?? '';
+          if (records[key]?.source.provider === 'manual' || current !== input) {
+            text = current;
+            source = { provider: 'manual', via: 'offline' };
+          } else AIX.applyStrings(cv, { [key]: text });
+          records[key] = { text, source };
+          cv.updatedAt = Date.now();
+          await api.saveCvs(dataDoc());
+          refresh();
+        },
+      });
+    } catch (err) {
+      cv.translation.state = active.controller.signal.aborted ? 'paused' : 'unavailable';
+      if (!active.controller.signal.aborted) aiErr(err);
+    } finally {
+      runningTranslation = null;
+      grants.delete(src.id);
+      persistCvs();
+      if (S.cur === cv) { renderEditor(); renderPreview(); }
+    }
   }
   /** İçerik sekmesinin üstünde: kaynak CV bu çeviriden sonra değiştiyse uyarı. */
   function banner() {
     const cv = S.cur;
-    if (!cv.translation || !stale(cv)) return null;
+    if (!cv.translation || !stale(cv)) return translationStatus(cv);
     const src = S.cvs.find((x) => x.id === cv.translation.of);
     const b = h('button', { class: 'btn small primary', onclick: () => busyBtn(b, () => translateTo(src, cv.translation.to, cv)) }, '⟳ ' + t('trn.update'));
     return h('div', { class: 'banner warn' },
-      h('span', null, '⟳ ' + t('trn.stale', { name: src.name })),
+      translationStatus(cv), h('span', null, '⟳ ' + t('trn.stale', { name: src.name })),
       h('div', { class: 'row-btns', style: 'margin:0' }, b,
         h('button', { class: 'btn small', onclick: () => { cv.translation.at = src.updatedAt; changed(true); } }, t('trn.dismiss'))));
   }
@@ -601,6 +708,6 @@ const Pro = (() => {
 
   return {
     analyze, analysisPanel, updateBadge, openTab, reveal, improvable, improveField, fitPage, banner, cvLabel, stale, remindExpiry,
-    shareExport, pdfMeta, qrCard, datalist, coverLetterDialog, translateTo, issueText, fmtDate, fmtDay, aiErr, viaNote, busyBtn, isAv,
+    shareExport, pdfMeta, trackTranslationEdits, qrCard, datalist, coverLetterDialog, translateTo, issueText, fmtDate, fmtDay, aiErr, viaNote, busyBtn, isAv,
   };
 })();

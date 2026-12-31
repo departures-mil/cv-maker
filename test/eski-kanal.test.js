@@ -29,7 +29,7 @@ function runOld(manifest) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cvm-eski-'));
   fs.writeFileSync(path.join(dir, 'latest.json'), JSON.stringify(manifest));
   fs.writeFileSync(path.join(dir, 'setup.bin'), setup);
-  const r = spawnSync(process.execPath, [path.join(__dirname, 'fixtures', 'eski-istemci.js'), path.join(dir, 'latest.json'), path.join(dir, 'home')], { encoding: 'utf8', timeout: 60000 });
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'fixtures', 'eski-istemci.js'), path.join(dir, 'latest.json'), path.join(dir, 'home')], { encoding: 'utf8', timeout: 60000, env: { ...process.env, TMP: dir, TEMP: dir, TMPDIR: dir } });
   const line = String(r.stdout || '').split('\n').find((l) => l.startsWith('ESKI '));
   assert.ok(line, 'eski istemci çıktısı yok: ' + r.stdout + r.stderr);
   return JSON.parse(line.slice(5));

@@ -41,7 +41,10 @@
       if (r.status === 429 && g.FC.usage) g.FC.usage.count('ai.' + a.provider + '.full');
       const e = new Error('HTTP_' + r.status); e.status = r.status; throw e;
     }
-    return pick(await r.json());
+    const response = await r.json();
+    if (o.report) o.report(response.modelVersion || response.model || a.model || MODELS[a.provider]);
+    if (o.json && (response.choices?.[0]?.finish_reason === 'length' || response.stop_reason === 'max_tokens' || response.candidates?.[0]?.finishReason === 'MAX_TOKENS')) throw new Error('INCOMPLETE');
+    return pick(response);
   }
   async function callLocal(l, prompt, o) {
     const r = await fetch(l.url.replace(/\/+$/, '') + '/api/chat', {
@@ -49,7 +52,10 @@
       body: JSON.stringify(Object.assign({ model: l.model, stream: false, options: { temperature: o.temperature ?? 0.4 }, messages: (o.system ? [{ role: 'system', content: o.system }] : []).concat([{ role: 'user', content: prompt }]) }, o.json ? { format: 'json' } : {})),
     });
     if (!r.ok) throw new Error('LOCAL_' + r.status);
-    return (await r.json()).message.content;
+    const response = await r.json();
+    if (o.report) o.report(response.model || l.model);
+    if (o.json && (response.done === false || response.done_reason === 'length')) throw new Error('INCOMPLETE');
+    return response.message.content;
   }
 
   /** Metin üretir. Döner: {text, via: 'cloud'|'local'}; hiçbiri yoksa hata 'NO_AI' (çağıran çevrim dışı yedeğe geçer). */
@@ -203,31 +209,56 @@ ${JSON.stringify(compactCv(cv)).slice(0, 10000)}`;
       else if (kind === 'i') { const s = cv.sections.find((x) => x.id === a); const it = s && s.items.find((x) => x.id === b); if (it && c in it) it[c] = v; }
     }
   }
-  async function translateCv(cv, from, to, aviation, onProgress) {
-    const all = collectStrings(cv);
-    const keys = Object.keys(all);
-    const out = {};
-    const chunks = [];
-    let cur = {}, size = 0;
-    for (const k of keys) {
-      if (size + all[k].length > 5000 && size) { chunks.push(cur); cur = {}; size = 0; }
-      cur[k] = all[k]; size += all[k].length;
+  // Each field is an independently validated translation segment.
+  async function translateSegments(cv, from, to, aviation, job) {
+    const entries = Object.entries(collectStrings(cv));
+    const options = { system: 'Translate faithfully. Preserve names, qualifications, dates and numbers.' +
+      (aviation ? ' Use official civil aviation terminology.' : ''), json: true, temperature: 0.2, maxTokens: 4000 };
+    for (const [index, [key, input]] of entries.entries()) {
+      job.signal.throwIfAborted();
+      if (job.saved(key, input)) continue;
+      const glossary = g.AV.glossaryTranslate(input, from, to, /\.degree$/.test(key) ? 'degree' : '');
+      if (glossary) {
+        job.progress(index + 1, entries.length, { provider: 'glossary', via: 'offline' });
+        await job.commit(key, input, glossary, { provider: 'glossary', via: 'offline' });
+        continue;
+      }
+      const prompt = `Translate the value from ${LANG_NAME[from]} to ${LANG_NAME[to]}. Preserve facts, names, line breaks and bullet markers. Return only JSON with the same single key.\n${JSON.stringify({ [key]: input })}`;
+      let failure = 'unavailable';
+      let committed = false;
+      for (const via of ['cloud', 'local']) {
+        job.signal.throwIfAborted();
+        const config = via === 'cloud' ? cloud() : local();
+        if (!config) continue;
+        if (via === 'cloud' && (!Object.hasOwn(MODELS, config.provider) || !job.allowed(config) || navigator.onLine === false)) continue;
+        if (via === 'local' && !/^http:\/\/(127\.0\.0\.1|localhost):11434\/?$/.test(config.url)) continue;
+        const source = { via, provider: via === 'cloud' ? config.provider : 'ollama', model: config.model || MODELS[config.provider] };
+        const signal = AbortSignal.any([job.signal, AbortSignal.timeout(job.timeout || 60000),
+          ...(via === 'cloud' ? [job.permissionSignal()] : [])]);
+        job.progress(index + 1, entries.length, source);
+        let result;
+        try {
+          const askModel = via === 'cloud' ? callCloud : callLocal;
+          signal.throwIfAborted();
+          const raw = await askModel(config, prompt, { ...options, signal, report: model => { source.model = model; } });
+          signal.throwIfAborted();
+          let data;
+          try { data = JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new Error('INCOMPLETE'); }
+          if (!data || Object.keys(data).length !== 1 || typeof data[key] !== 'string' || !data[key].trim()) throw new Error('INCOMPLETE');
+          result = data[key];
+        } catch (err) {
+          job.signal.throwIfAborted();
+          failure = err.message === 'INCOMPLETE' ? 'incomplete' : 'unavailable';
+          continue;
+        }
+        if (via === 'cloud' && !job.allowed(config)) continue;
+        await job.commit(key, input, result, source);
+        committed = true;
+        break;
+      }
+      if (!committed) return failure;
     }
-    if (size) chunks.push(cur);
-    let via = 'cloud';
-    for (let i = 0; i < chunks.length; i++) {
-      if (onProgress) onProgress(i, chunks.length);
-      const prompt = `Translate every value of this JSON object from ${LANG_NAME[from] || 'the source language'} into ${LANG_NAME[to]}. It is the content of a CV.
-Rules: keep the keys unchanged; keep "- " bullet markers and line breaks; keep proper names of people, companies, schools and aircraft types; keep standard abbreviations (ATPL, CPL, PIC, SIC, B1, CRM, DGR, ICAO, EASA, SHGM, GCAA…) and translate licence/rating names with their official name in ${LANG_NAME[to]}; use formal ${to === 'ar' ? 'Modern Standard Arabic' : 'register'}${aviation ? ' and the official aviation terminology of ICAO / the civil aviation authorities' : ''}.
-Answer ONLY with the translated JSON object.
-
-${JSON.stringify(chunks[i])}`;
-      const r = await askJson(prompt, { system: system(to, aviation), maxTokens: 4000, temperature: 0.2 });
-      via = r.via;
-      Object.assign(out, r.data && typeof r.data === 'object' ? r.data : {});
-    }
-    if (onProgress) onProgress(chunks.length, chunks.length);
-    return { map: out, via, total: keys.length };
+    return 'complete';
   }
   /** Çevrim dışı: yalnız sözlükte karşılığı olanlar çevrilir; kalanlar işaretlenir. */
   function translateOffline(cv, from, to) {
@@ -243,5 +274,5 @@ ${JSON.stringify(chunks[i])}`;
     return { map, via: 'offline', total: Object.keys(all).length, done, left };
   }
 
-  g.AIX = { mode, available, ask, askJson, parseJson, improveText, improveOffline, tailor, coverLetter, coverLetterOffline, translateCv, translateOffline, collectStrings, applyStrings, compactCv, MODELS, cloud, local, VERBS };
+  g.AIX = { mode, available, ask, askJson, parseJson, improveText, improveOffline, tailor, coverLetter, coverLetterOffline, translateSegments, translateOffline, collectStrings, applyStrings, compactCv, MODELS, cloud, local, VERBS };
 })(window);

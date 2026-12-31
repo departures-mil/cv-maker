@@ -3,6 +3,8 @@
 (function () {
   const P = {
     tr: {
+      'trn.segments': 'Bölümler', 'trn.pending': 'Bekliyor',
+      'trn.allow': 'Bu CV için {model} hizmetine metin göndermeye izin ver', 'trn.glossary': 'Sözlük', 'trn.manual': 'Kullanıcı düzeltmesi', 'trn.paused': 'Duraklatıldı', 'trn.complete': 'Tamamlandı', 'trn.unavailable': 'Model kullanılamıyor', 'trn.incomplete': 'Yanıt eksik', 'trn.resume': 'Devam et',
       tabAnalysis: 'Analiz ve YZ', 'backupReason.security': 'Şifreleme değişikliği öncesi', tabApps: 'Başvurular', create: 'Oluştur', validUntil: 'Geçerlilik:', 'lang.en.name': 'İngilizce',
       // yeni bölümler ve alanlar
       'sec.licences': 'Lisanslar', 'sec.typeRatings': 'Tip Yetkileri', 'sec.flightHours': 'Uçuş Saatleri', 'sec.medical': 'Sağlık Sertifikası (Medical)',
@@ -149,6 +151,8 @@
       'prof.fill': 'Önerilen unvan ve becerilerle doldur (sonra düzenleyebilirsiniz)', 'prof.created': 'Yeni CV oluşturuldu. Boş alanları doldurun; Analiz ve YZ sekmesi eksikleri gösterir.',
     },
     en: {
+      'trn.segments': 'Segments', 'trn.pending': 'Pending',
+      'trn.allow': 'Allow sending this CV’s text to {model}', 'trn.glossary': 'Glossary', 'trn.manual': 'User correction', 'trn.paused': 'Paused', 'trn.complete': 'Complete', 'trn.unavailable': 'Model unavailable', 'trn.incomplete': 'Incomplete response', 'trn.resume': 'Resume',
       tabAnalysis: 'Analysis & AI', 'backupReason.security': 'Before encryption change', tabApps: 'Applications', create: 'Create', validUntil: 'Valid until', 'lang.en.name': 'English',
       'sec.licences': 'Licences', 'sec.typeRatings': 'Type Ratings', 'sec.flightHours': 'Flight Hours', 'sec.medical': 'Medical Certificate',
       'field.aircraft': 'Aircraft type', 'field.privilege': 'Privilege / function', 'field.authority': 'Issuing authority', 'field.number': 'Licence no.',
@@ -278,6 +282,8 @@
       'prof.fill': 'Fill in a suggested title and skills (you can edit them later)', 'prof.created': 'New CV created. Fill in the empty fields; the Analysis & AI tab shows what is missing.',
     },
     ar: {
+      'trn.segments': 'المقاطع', 'trn.pending': 'قيد الانتظار',
+      'trn.allow': 'السماح بإرسال نص هذه السيرة إلى {model}', 'trn.glossary': 'قاموس', 'trn.manual': 'تصحيح المستخدم', 'trn.paused': 'متوقف مؤقتاً', 'trn.complete': 'مكتمل', 'trn.unavailable': 'النموذج غير متاح', 'trn.incomplete': 'رد غير مكتمل', 'trn.resume': 'متابعة',
       tabAnalysis: 'التحليل والذكاء الاصطناعي', 'backupReason.security': 'قبل تغيير التشفير', tabApps: 'الطلبات', create: 'إنشاء', validUntil: 'صالحة حتى', 'lang.en.name': 'الإنجليزية',
       'sec.licences': 'الرخص', 'sec.typeRatings': 'تأهيلات الطراز', 'sec.flightHours': 'ساعات الطيران', 'sec.medical': 'الشهادة الطبية',
       'field.aircraft': 'طراز الطائرة', 'field.privilege': 'الصلاحية / المهمة', 'field.authority': 'الجهة المُصدِرة', 'field.number': 'رقم الرخصة',

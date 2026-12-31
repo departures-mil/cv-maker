@@ -60,6 +60,16 @@ jobs:
         run: npx electron-builder --win nsis --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Sessiz kurulumu yalıtılmış Windows işçisinde doğrula
+        shell: pwsh
+        run: |
+          $setup = Get-Item "dist/CV-Maker-Setup-${{ steps.ver.outputs.version }}.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP 'cv-maker-install'
+          $process = Start-Process -FilePath $setup.FullName -ArgumentList "/S", "/D=$installDir" -Wait -PassThru -WindowStyle Hidden
+          if ($process.ExitCode -ne 0) { throw "NSIS exit $($process.ExitCode)" }
+          if (!(Test-Path (Join-Path $installDir 'CV Maker.exe'))) { throw 'Application missing' }
+          $installed = Get-FileHash (Join-Path $installDir 'resources/app.asar')
+          if ($installed.Hash -ne (Get-FileHash 'dist/win-unpacked/resources/app.asar').Hash) { throw 'Installed app.asar mismatch' }
       - name: Yayınlanacak dosyaları topla
         shell: bash
         run: |

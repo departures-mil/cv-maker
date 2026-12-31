@@ -54,7 +54,6 @@ require.cache['./lib/pdf'] = { id: 'pdf', filename: 'pdf', loaded: true, exports
 require.cache['./lib/docx'] = { id: 'docx', filename: 'docx', loaded: true, exports: { buildDocx() {} } };
 cp.spawn = (file, args) => { spawned.push([path.basename(file), args]); return { unref() {} }; };
 Object.defineProperty(process, 'platform', { value: 'win32' });
-global.setTimeout = ((orig) => (fn, ms) => orig(fn, Math.min(ms, 20)))(setTimeout);
 
 (async () => {
   require('./v2.0.5/main.js');

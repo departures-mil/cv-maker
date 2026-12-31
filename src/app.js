@@ -151,6 +151,7 @@ function updateUndoButtons() {
 
 /* Call after any change to the current CV. structural=true rebuilds the editor. */
 function changed(structural = false) {
+  Pro.trackTranslationEdits(S.cur);
   S.cur.updatedAt = Date.now();
   persistCvs();
   pushHistory();
